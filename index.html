@@ -4,18 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>G'ijduvon Golden Restaurant — Mehmon Prezentatsiya</title>
+    <title>G'ijduvon Golden Restaurant — Boshqaruv Paneli (Admin)</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        :root {
-            --black-deep: #050505;
-            --black-card: #0e0d0b;
-            --champagne: #fff2cc;
-            --gold-bright: #f5c852;
-            --gold-deep: #b87c14;
-        }
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: #050505;
@@ -26,279 +19,239 @@
                 linear-gradient(180deg, #050505 0%, #0b0a08 50%, #040404 100%);
             color: #faf6eb;
             overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
         }
         h1, h2, h3, .font-serif {
             font-family: 'Cormorant Garamond', 'Cinzel', serif;
             letter-spacing: 0.03em;
         }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
-        ::-webkit-scrollbar-track { background: #050505; }
-        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #fff2cc, #d99f26, #7c4f06); border-radius: 10px; }
-
         .glass-card {
             position: relative;
             background: linear-gradient(165deg, rgba(22, 20, 16, 0.96) 0%, rgba(10, 10, 9, 0.99) 100%);
             backdrop-filter: blur(24px);
             border: 1px solid rgba(245, 200, 82, 0.28);
             border-radius: 1.75rem;
-            box-shadow:
-                0 24px 50px -14px rgba(0, 0, 0, 0.92),
-                inset 0 1px 0 rgba(255, 242, 204, 0.16);
-            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 24px 50px -14px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255, 242, 204, 0.16);
         }
-        .glass-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(245, 200, 82, 0.65);
-            box-shadow:
-                0 30px 60px -12px rgba(0, 0, 0, 0.96),
-                0 0 36px rgba(245, 200, 82, 0.18),
-                inset 0 1px 0 rgba(255, 245, 214, 0.28);
-        }
-
         .glass-card-gold {
             position: relative;
             background: linear-gradient(150deg, rgba(44, 34, 12, 0.97) 0%, rgba(13, 12, 10, 0.99) 55%, rgba(32, 24, 8, 0.98) 100%);
             backdrop-filter: blur(26px);
             border: 1.5px solid rgba(255, 219, 112, 0.85);
             border-radius: 1.75rem;
-            box-shadow:
-                0 26px 56px -10px rgba(229, 176, 58, 0.32),
-                0 0 40px rgba(245, 200, 82, 0.20),
-                inset 0 1px 0 rgba(255, 244, 204, 0.26);
+            box-shadow: 0 26px 56px -10px rgba(229, 176, 58, 0.32), 0 0 40px rgba(245, 200, 82, 0.20);
         }
-
         .gold-gradient {
             position: relative;
             overflow: hidden;
             background: linear-gradient(135deg, #fff6cf 0%, #f5c852 48%, #b87c14 100%);
             color: #060605;
-            box-shadow:
-                0 10px 28px rgba(245, 200, 82, 0.38),
-                inset 0 1.5px 0 rgba(255, 255, 255, 0.80),
-                inset 0 -2px 0 rgba(110, 68, 4, 0.5);
+            box-shadow: 0 10px 28px rgba(245, 200, 82, 0.38), inset 0 1.5px 0 rgba(255, 255, 255, 0.80);
         }
-        .gold-gradient::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -120%;
-            width: 65%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
-            transform: skewX(-24deg);
-            transition: left 0.7s ease;
-        }
-        .gold-gradient:hover::after { left: 140%; }
-
         .gold-text {
             background: linear-gradient(135deg, #fffbe6 0%, #f8cf64 48%, #c88918 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 2px 14px rgba(245, 200, 82, 0.22));
         }
-
         .tab-active {
             background: linear-gradient(135deg, #fff5c8 0%, #f0be46 50%, #ad720e 100%);
             color: #060605;
             font-weight: 800;
-            box-shadow: 0 8px 22px rgba(245, 200, 82, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.75);
-        }
-
-        .royal-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(245, 200, 82, 0.55), transparent);
-        }
-
-        input[type=range] { -webkit-appearance: none; background: transparent; }
-        input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 28px;
-            width: 28px;
-            border-radius: 50%;
-            background: radial-gradient(circle at 35% 35%, #fffbe6, #d99b1e);
-            cursor: pointer;
-            margin-top: -10px;
-            box-shadow: 0 0 22px rgba(255, 215, 100, 0.95);
-            border: 3px solid #050505;
-        }
-        input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 8px;
-            cursor: pointer;
-            background: linear-gradient(90deg, rgba(245, 200, 82, 0.75), rgba(20, 18, 14, 0.96));
-            border-radius: 999px;
-            border: 1px solid rgba(245, 200, 82, 0.4);
+            box-shadow: 0 8px 22px rgba(245, 200, 82, 0.45);
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col justify-between select-none">
+<body class="min-h-screen select-none pb-12">
+
+    <!-- Boshqaruv Paneli Kirish Paroli Ekrani (PIN-klaviatura) -->
+    <div id="admin-lock-screen" class="fixed inset-0 z-50 bg-[#040404]/95 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-md space-y-3 my-auto">
+            <div class="flex items-center justify-between px-1">
+                <span class="flex items-center gap-2 text-[11px] uppercase tracking-widest text-amber-200 font-bold">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-300/50 border border-amber-200/70"></span>
+                    <span id="lock-top-label">Boshqaruv Paneliga Kirish</span>
+                </span>
+                <span class="w-8 h-8 rounded-full border border-amber-300/35 bg-[#0a0907]/85 text-amber-200 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </span>
+            </div>
+
+            <div class="glass-card-gold rounded-3xl p-6 sm:p-7 text-center space-y-5 shadow-2xl">
+                <div class="w-20 h-20 mx-auto rounded-full bg-[#050505] ring-2 ring-amber-300/85 shadow-[0_0_28px_rgba(244,198,83,0.4)] flex items-center justify-center overflow-hidden">
+                    <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="lockGoldMetal" x1="8%" y1="6%" x2="92%" y2="94%">
+                                <stop offset="0%" stop-color="#fff4c2"/>
+                                <stop offset="50%" stop-color="#d49722"/>
+                                <stop offset="100%" stop-color="#8d5606"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="120" cy="120" r="118" fill="#050505"/>
+                        <circle cx="120" cy="120" r="106" fill="none" stroke="url(#lockGoldMetal)" stroke-width="7"/>
+                        <circle cx="120" cy="120" r="91" fill="none" stroke="url(#lockGoldMetal)" stroke-width="3.5"/>
+                        <text x="120" y="116" text-anchor="middle" fill="url(#lockGoldMetal)" font-family="Cinzel, Georgia, serif" font-size="25" font-weight="700" letter-spacing="1.5">G'IJDUVON</text>
+                        <text x="120" y="138" text-anchor="middle" fill="#ffeaa1" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="2">GOLDEN RESTAURANT</text>
+                    </svg>
+                </div>
+
+                <div>
+                    <span class="inline-block text-[10px] uppercase tracking-widest px-3.5 py-1 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/40 font-bold">
+                        BANKET BOSHQARUV PANELI
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-bold gold-text mt-2 tracking-wide">G'IJDUVON GOLDEN</h2>
+                    <p class="text-[11px] uppercase tracking-[0.25em] text-amber-100/65 mt-0.5">RESTAURANT & LOUNGE</p>
+                </div>
+
+                <div class="space-y-2.5">
+                    <p id="lock-pin-prompt" class="text-[11px] uppercase tracking-widest text-amber-200 font-bold">Kirish PIN-kodini tering</p>
+                    <div id="pin-display-box" onclick="document.getElementById('admin-login-pin').focus()" class="w-full h-14 bg-[#080807]/90 border border-amber-300/55 rounded-2xl flex items-center justify-center gap-4 cursor-pointer transition">
+                        <span id="pin-dot-0" class="w-2.5 h-2.5 rounded-full bg-amber-100/25 transition-all"></span>
+                        <span id="pin-dot-1" class="w-2.5 h-2.5 rounded-full bg-amber-100/25 transition-all"></span>
+                        <span id="pin-dot-2" class="w-2.5 h-2.5 rounded-full bg-amber-100/25 transition-all"></span>
+                        <span id="pin-dot-3" class="w-2.5 h-2.5 rounded-full bg-amber-100/25 transition-all"></span>
+                    </div>
+                    <input type="password" id="admin-login-pin" maxlength="8" onkeydown="if(event.key==='Enter') unlockAdminPanel()" oninput="syncPinDotsFromInput()" class="sr-only">
+                    <button type="button" onclick="toast(lang === 'uz' ? 'Standart PIN-kod: 0111' : 'Стандартный PIN-код: 0111')" class="text-xs text-amber-200/85 hover:text-amber-100 underline underline-offset-4">
+                        <span id="lock-forgot-btn">PIN-kodni unutdingizmi?</span>
+                    </button>
+                </div>
+
+                <!-- 0-9 Raqamli Klaviatura -->
+                <div class="grid grid-cols-3 gap-2.5 pt-1">
+                    <button type="button" onclick="pressPinDigit('1')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">1</button>
+                    <button type="button" onclick="pressPinDigit('2')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">2</button>
+                    <button type="button" onclick="pressPinDigit('3')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">3</button>
+                    <button type="button" onclick="pressPinDigit('4')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">4</button>
+                    <button type="button" onclick="pressPinDigit('5')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">5</button>
+                    <button type="button" onclick="pressPinDigit('6')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">6</button>
+                    <button type="button" onclick="pressPinDigit('7')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">7</button>
+                    <button type="button" onclick="pressPinDigit('8')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">8</button>
+                    <button type="button" onclick="pressPinDigit('9')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">9</button>
+                    <button type="button" onclick="clearPinDigits()" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-rose-500/25 active:scale-95 border border-amber-300/25 text-sm font-bold text-amber-200 transition">C</button>
+                    <button type="button" onclick="pressPinDigit('0')" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-lg font-bold text-amber-50 transition">0</button>
+                    <button type="button" onclick="backspacePinDigit()" class="h-13 py-3.5 rounded-2xl bg-[#14120e] hover:bg-amber-400/25 active:scale-95 border border-amber-300/25 text-base font-bold text-amber-200 transition">
+                        <i class="fa-solid fa-delete-left"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- Floating Royal Header -->
     <div class="sticky top-2 z-40 px-3 md:px-6 pt-1">
-    <header class="glass-card max-w-7xl mx-auto px-4 py-3 md:px-7 flex flex-wrap items-center justify-between gap-4 border border-amber-300/40 shadow-2xl">
+    <header class="glass-card max-w-7xl mx-auto px-4 py-3.5 md:px-7 flex flex-wrap items-center justify-between gap-4 border border-amber-300/45 shadow-2xl">
         <div class="flex items-center gap-3.5">
-            <button type="button" onclick="openLogoModal()" class="w-14 h-14 rounded-full bg-[#070706] p-0 flex items-center justify-center shadow-xl ring-2 ring-amber-300/85 hover:scale-105 transition-all shrink-0 overflow-hidden">
-                <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="goldMetal" x1="8%" y1="6%" x2="92%" y2="94%">
-                            <stop offset="0%" stop-color="#fff4c2"/>
-                            <stop offset="25%" stop-color="#f0c354"/>
-                            <stop offset="50%" stop-color="#d49722"/>
-                            <stop offset="75%" stop-color="#fae08a"/>
-                            <stop offset="100%" stop-color="#8d5606"/>
-                        </linearGradient>
-                    </defs>
-                    <circle cx="120" cy="120" r="118" fill="#070706"/>
-                    <circle cx="120" cy="120" r="108" fill="none" stroke="url(#goldMetal)" stroke-width="7"/>
-                    <circle cx="120" cy="120" r="93" fill="none" stroke="url(#goldMetal)" stroke-width="4"/>
-                    <text x="120" y="114" text-anchor="middle" fill="url(#goldMetal)" font-family="Cinzel, Georgia, serif" font-size="24" font-weight="700" letter-spacing="1.5">G'IJDUVON</text>
-                    <text x="120" y="136" text-anchor="middle" fill="#ffeaa1" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="2">GOLDEN RESTAURANT</text>
-                </svg>
-            </button>
+            <div class="w-12 h-12 rounded-full gold-gradient flex items-center justify-center text-xl font-bold shadow-lg">
+                <i class="fa-solid fa-sliders"></i>
+            </div>
             <div>
                 <div class="flex items-center gap-2">
                     <h1 class="text-lg md:text-2xl font-bold tracking-wider gold-text">G'IJDUVON GOLDEN RESTAURANT</h1>
-                    <span class="hidden sm:inline-flex items-center gap-1 text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/40 font-bold">
-                        <i class="fa-solid fa-crown text-[9px] text-amber-300"></i> Royal VIP
-                    </span>
+                    <span class="text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/35 font-semibold">Boshqaruv Paneli</span>
                 </div>
-                <p class="text-xs text-stone-300/80 flex items-center gap-1.5 mt-0.5">
-                    <i class="fa-solid fa-location-dot text-amber-300 text-[11px]"></i>
-                    Yunusobod 13-mavze, 45 • +998 98 809 11 31
-                </p>
+                <p id="header-sub" class="text-xs text-stone-300/75 mt-0.5">Menejer: Baxtiyorov Bahodir • Admin Upravleniya</p>
             </div>
         </div>
 
-        <nav class="flex items-center bg-[#080807]/90 p-1.5 rounded-2xl border border-amber-300/35 gap-1 shadow-inner">
-            <button onclick="switchTab('halls')" id="tab-halls" class="tab-btn tab-active px-4 py-2 rounded-xl text-xs md:text-sm transition">1. Zallar</button>
-            <button onclick="switchTab('menus')" id="tab-menus" class="tab-btn px-4 py-2 rounded-xl text-xs md:text-sm text-stone-300 hover:text-amber-200 transition">2. Menyular</button>
-            <button onclick="switchTab('summary')" id="tab-summary" class="tab-btn px-4 py-2 rounded-xl text-xs md:text-sm text-stone-300 hover:text-amber-200 transition">3. Yakuniy Hisob</button>
-        </nav>
-
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2.5 flex-wrap">
             <div class="flex items-center bg-[#080807]/85 p-1 rounded-xl border border-amber-300/30">
                 <button onclick="setLanguage('uz')" id="lang-uz" class="px-3 py-1.5 rounded-lg text-xs font-bold transition tab-active">UZ</button>
                 <button onclick="setLanguage('ru')" id="lang-ru" class="px-3 py-1.5 rounded-lg text-xs font-bold transition text-stone-300 hover:text-amber-300">RU</button>
             </div>
-            <button onclick="resetPresentation()" class="flex items-center gap-2 text-xs text-amber-200 hover:text-amber-100 bg-amber-400/15 hover:bg-amber-400/25 px-3.5 py-2.5 rounded-xl border border-amber-300/35 transition">
-                <i class="fa-solid fa-rotate-right"></i> <span id="btn-reset">Yangi mijoz</span>
+            <a href="index.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/35 text-xs font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> <span id="btn-open-guest">Mehmon saytini ochish</span>
+            </a>
+            <button onclick="resetAllSettings()" class="px-4 py-2.5 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/35 text-xs font-bold flex items-center gap-2 transition">
+                <i class="fa-solid fa-rotate-left"></i> <span id="btn-reset-all">Asl holat</span>
             </button>
         </div>
     </header>
     </div>
 
-    <!-- Asosiy Kontent -->
-    <main class="flex-grow container mx-auto px-4 py-6 max-w-7xl">
+    <main class="container mx-auto px-4 py-6 max-w-7xl space-y-6">
 
-        <!-- 1-BO'LIM: ZALLAR -->
-        <section id="section-halls" class="tab-section space-y-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <!-- Media: Logotip va Restoran Obzori Slayd-Shou -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="glass-card rounded-3xl p-5 flex items-center justify-between gap-4">
                 <div>
-                    <span id="halls-step-badge" class="inline-flex items-center gap-1.5 text-amber-200 text-xs font-bold uppercase tracking-widest bg-amber-400/15 border border-amber-300/35 px-3.5 py-1 rounded-full">
-                        <i class="fa-solid fa-crown text-[10px] text-amber-300"></i> 1-Qadam • Tantana Maskani
-                    </span>
-                    <h2 id="halls-title" class="text-3xl md:text-4xl font-bold mt-2 gold-text">Tantana Zalini Tanlang</h2>
-                    <p id="halls-subtitle" class="text-stone-300/80 text-sm mt-1">Aniq mehmonlar sonini kiriting — salat, shashlik, somsa va sho'rvalar avtomatik moslashadi</p>
+                    <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Brend</p>
+                    <h3 id="media-logo-title" class="text-xl font-bold text-amber-50 mt-1">Restoran Logotipi</h3>
+                    <p id="media-logo-desc" class="text-xs text-stone-300/75 mt-1">Mehmon saytidagi asosiy logotip rasmini yuklash</p>
                 </div>
-
-                <div class="glass-card-gold p-4 rounded-3xl w-full md:w-[420px] space-y-2.5">
-                    <div class="flex justify-between items-center gap-2">
-                        <span id="guests-label" class="text-sm text-amber-100/90 font-medium"><i class="fa-solid fa-users text-amber-300 mr-2"></i>Mehmonlar soni:</span>
-                        <div class="flex items-center gap-1.5">
-                            <button type="button" onclick="stepGuests(-1)" class="w-8 h-8 rounded-lg bg-[#080807]/90 border border-amber-300/40 text-amber-300 font-bold hover:bg-amber-300 hover:text-black transition">-</button>
-                            <input type="number" id="guest-exact-input" min="1" max="250" value="10" oninput="updateGuests(this.value)" class="w-16 bg-[#080807]/95 border border-amber-300/45 rounded-lg px-2 py-1 text-center font-bold text-amber-200 text-base focus:outline-none">
-                            <button type="button" onclick="stepGuests(1)" class="w-8 h-8 rounded-lg bg-[#080807]/90 border border-amber-300/40 text-amber-300 font-bold hover:bg-amber-300 hover:text-black transition">+</button>
-                            <span id="guest-count-display" class="text-sm font-bold text-amber-200 ml-1">10 kishi</span>
-                        </div>
-                    </div>
-                    <input type="range" id="guest-slider" min="1" max="250" step="1" value="10" oninput="updateGuests(this.value)" class="w-full">
-                    <div id="slider-ticks" class="flex justify-between text-[11px] text-stone-400">
-                        <span>1 kishi</span>
-                        <span>100 kishi</span>
-                        <span>250 kishi</span>
-                    </div>
+                <div class="flex flex-col gap-2 shrink-0">
+                    <button onclick="document.getElementById('logo-input').click()" class="px-4 py-2 rounded-xl gold-gradient text-xs font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-upload"></i> <span id="btn-logo-up">Yuklash</span>
+                    </button>
+                    <button onclick="resetLogo()" class="px-4 py-2 rounded-xl bg-white/10 text-amber-200 text-xs font-semibold hover:bg-white/15">
+                        <span id="btn-logo-rst">Tiklash</span>
+                    </button>
+                    <input type="file" id="logo-input" accept="image/*" class="hidden" onchange="uploadLogo(event)">
                 </div>
             </div>
 
-            <!-- Restoran Obzori (Slayd-Shou) -->
-            <div class="glass-card-gold rounded-3xl p-4 md:p-5 flex flex-col md:flex-row items-center gap-5">
-                <div onclick="openOverviewModal()" class="relative w-full md:w-80 h-48 rounded-2xl overflow-hidden border border-amber-300/45 cursor-pointer group shrink-0 bg-[#050505]">
-                    <img id="overview-preview-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restoran Obzori" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
-                    <button type="button" onclick="event.stopPropagation(); prevOverviewSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/75 hover:bg-amber-300 text-amber-200 hover:text-black border border-amber-300/40 flex items-center justify-center transition">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <button type="button" onclick="event.stopPropagation(); nextOverviewSlide()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/75 hover:bg-amber-300 text-amber-200 hover:text-black border border-amber-300/40 flex items-center justify-center transition">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent flex items-center justify-between p-3">
-                        <span id="overview-badge-text" class="text-[11px] font-bold uppercase tracking-wider text-amber-200 bg-black/80 px-2.5 py-1 rounded-full border border-amber-300/35">
-                            <i class="fa-solid fa-images mr-1"></i> <span id="overview-counter">1 / 3</span>
-                        </span>
-                        <div id="overview-dots" class="flex items-center gap-1.5"></div>
-                        <span class="w-8 h-8 rounded-full bg-black/80 text-amber-200 border border-amber-300/40 flex items-center justify-center text-xs"><i class="fa-solid fa-expand"></i></span>
+            <div class="glass-card rounded-3xl p-5 space-y-3">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Slayd-Shou • 6 tagacha rasm</p>
+                        <h3 id="media-overview-title" class="text-xl font-bold text-amber-50 mt-0.5">Restoran Obzori Rasmlari</h3>
+                        <p id="media-overview-desc" class="text-xs text-stone-300/75 mt-0.5">Mehmon saytida avtomatik slayd-shou bo'lib aylanadi</p>
+                    </div>
+                    <div class="flex flex-col gap-1.5 shrink-0">
+                        <button onclick="document.getElementById('overview-input').click()" class="px-3.5 py-2 rounded-xl gold-gradient text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-upload"></i> <span id="btn-overview-up">+ Rasm qo'shish</span>
+                        </button>
+                        <button onclick="resetOverviewSlides()" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-amber-200 text-xs font-semibold hover:bg-white/15">
+                            <span id="btn-overview-rst">Tiklash</span>
+                        </button>
+                        <input type="file" id="overview-input" accept="image/*" multiple class="hidden" onchange="uploadOverviewSlides(event)">
                     </div>
                 </div>
-                <div class="flex-1 space-y-2 text-center md:text-left">
-                    <span id="overview-kicker" class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-widest text-amber-300">
-                        <i class="fa-solid fa-sparkles"></i> G'ijduvon Golden Restaurant • 360° Muhit
-                    </span>
-                    <h3 id="overview-card-title" class="text-2xl font-bold gold-text">Restoran Obzori (Slayd-Shou)</h3>
-                    <p id="overview-card-desc" class="text-sm text-stone-300/85 leading-relaxed">
-                        Restoranimizning hashamatli zallari, shinam interyeri, VIP kabinkalari va bayramona muhitini slayd-shou orqali tomosha qiling.
-                    </p>
-                    <div class="pt-1 flex flex-wrap justify-center md:justify-start gap-2.5">
-                        <button onclick="openOverviewModal()" class="px-4 py-2 rounded-xl gold-gradient font-bold text-xs inline-flex items-center gap-2 transition">
-                            <i class="fa-solid fa-play"></i> <span id="overview-view-btn">Slayd-Shouni Ochish</span>
+                <div id="overview-admin-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1"></div>
+            </div>
+        </div>
+
+        <!-- Kodlar va Parollarni O'zgartirish Bo'limi -->
+        <div class="glass-card-gold rounded-3xl p-6 space-y-5">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl gold-gradient flex items-center justify-center text-lg font-bold shrink-0">
+                    <i class="fa-solid fa-key"></i>
+                </div>
+                <div>
+                    <h3 id="codes-section-heading" class="text-2xl font-bold gold-text">Parollar va Maxfiy Kodlarni O'zgartirish</h3>
+                    <p id="codes-section-desc" class="text-xs text-stone-300/80">Boshqaruv paneliga kirish paroli hamda menejer Baxtiyorov Bahodir tasdiqlash kodini istalgan vaqt o'zgartiring</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="bg-[#080807]/85 border border-amber-300/35 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="mgr-card-title" class="text-sm font-bold text-amber-200"><i class="fa-solid fa-user-shield text-amber-300 mr-1.5"></i>Menejer Baxtiyorov Bahodir kodi</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-200 border border-amber-300/40 font-semibold">5% • Zalog • Banket</span>
+                    </div>
+                    <p id="mgr-card-hint" class="text-[11px] text-stone-300/75">Tug'ilgan kun 5% chegirmasi, zalog qabul qilish va banketni yakuniy tasdiqlash kodi</p>
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <input type="password" id="manager-discount-code-admin" value="0111" class="w-full bg-black/80 border border-amber-300/40 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-bold tracking-wider text-amber-200 focus:outline-none focus:border-amber-200">
+                            <button type="button" onclick="toggleInputVisibility('manager-discount-code-admin', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-amber-200/75 hover:text-amber-100 text-xs">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <button type="button" onclick="saveManagerCode()" id="btn-save-manager-code" class="gold-gradient font-bold px-4 py-2.5 rounded-xl text-xs shrink-0">
+                            O'zgartirish
                         </button>
                     </div>
                 </div>
-            </div>
 
-            <!-- 4 ta Zal Kartochkalari -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="halls-container"></div>
-        </section>
-
-        <!-- 2-BO'LIM: MENYULAR -->
-        <section id="section-menus" class="tab-section hidden space-y-6">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
-                <div>
-                    <span id="menus-step-badge" class="inline-flex items-center gap-1.5 text-amber-200 text-xs font-bold uppercase tracking-widest bg-amber-400/15 border border-amber-300/35 px-3.5 py-1 rounded-full">
-                        <i class="fa-solid fa-crown text-[10px] text-amber-300"></i> 2-Qadam • Banket Menyulari
-                    </span>
-                    <h2 id="menus-title" class="text-3xl md:text-4xl font-bold mt-2 gold-text">Menyu Paketini Tanlang</h2>
-                    <p id="menus-subtitle" class="text-stone-300/80 text-sm mt-1">Salat, shashlik, somsa va sho'rva miqdorlari tanlangan mehmonlar soniga qarab avtomatik ko'payadi</p>
-                    <div id="menus-note" class="mt-2 inline-flex items-center gap-2 text-xs text-amber-200 bg-amber-400/15 border border-amber-300/35 px-3.5 py-2 rounded-xl">
-                        <i class="fa-solid fa-circle-info text-amber-300"></i>
-                        <span>Yakuniy xizmat haqi tanlangan zal shartiga (15% yoki 20%) qarab hisoblanadi</span>
+                <div class="bg-[#080807]/85 border border-amber-300/35 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="admin-pin-card-title" class="text-sm font-bold text-amber-200"><i class="fa-solid fa-lock text-amber-300 mr-1.5"></i>Boshqaruv paneli kirish paroli</span>
+                        <span class="text-[10px] px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/35 font-semibold">Admin PIN</span>
                     </div>
-                </div>
-            </div>
-
-            <!-- Asosiy Menyu Sayti Banneri -->
-            <div class="glass-card-gold rounded-3xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-4 text-center md:text-left flex-col sm:flex-row">
-                    <div class="w-14 h-14 rounded-2xl gold-gradient flex items-center justify-center text-2xl shrink-0 shadow-lg">
-                        <i class="fa-solid fa-book-open"></i>
-                    </div>
-                    <div>
-                        <span id="ext-menu-badge" class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Erkin Tanlov • Asosiy Menyu</span>
-                        <h3 id="ext-menu-title" class="text-xl md:text-2xl font-bold gold-text mt-0.5">Menyuni O'zingiz Tuzmoqchimisiz?</h3>
-                        <p id="ext-menu-desc" class="text-xs text-stone-300/80 mt-1">Restoranimizning to'liq asosiy menyu saytini ochib, barcha taomlarni o'zingiz ko'rishingiz va tanlashingiz mumkin</p>
-                    </div>
-                </div>
-                <div class="flex flex-wrap justify-center gap-2.5 shrink-0">
-                    <a href="https://gijduvon-golden-restaurant.vercel.app/#menu" target="_blank" rel="noopener noreferrer" id="btn-open-ext-menu-modal" class="gold-gradient font-bold px-6 py-3.5 rounded-xl text-xs md:text-sm flex items-center gap-2 transition shadow-lg">
-                        <i class="fa-solid fa-utensils"></i> <span>Asosiy Menyuni Ochish</span> <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
-                    </a>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="menus-container"></div>
-        </section>
-
-        <!-- 3-BO'LIM: YAKUNIY HISOB VA BAND QILISH -->
-        <section id="section-summary" class="tab-section hidden space-y-6">
-            <div>
-                <span id="summary-step-badge" class="inline-flex items-center gap-1.5 text-amber-200 text-xs font-bold uppercase tracking-widest bg-amber-400/15 border border-amber-300/35 px-3.5 py-1 rounded-full">3-Qadam • Yakuniy Hisob</span>
-                <h2 id="summary-title" class="text-3xl md:text-4xl font-bold mt-2 gold-text">Tadbir Kalkulyatsi
+                    <p id="admin-pin-card-hint" class="text-[11px] text-stone-300/75">Ushbu boshqaruv sahifasiga kirishda so'raladigan maxfiy parol / PIN-kod</p>
+                    <div class="flex gap-2">
+                        <div class="relative flex-1">
+                            <input type="password" id="admin-pin-setting" value="0111" class="w-full bg-black/80 border border-amber-300/40 rounded-xl pl-3.5 pr-9 py-2.5 text-sm font-bold tracking-wider text-amber-200 focus:outline-none focus:border-amber-200">
+                            <button type="button" onclick="toggleInputVisibility('admin-pin-setting', this)" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-amber-200/75 hover:text-amber-100 text-xs">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <butt
