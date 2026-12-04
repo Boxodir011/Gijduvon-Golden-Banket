@@ -1,4 +1,3 @@
-```html
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -254,4 +253,889 @@
                                 <i class="fa-solid fa-eye"></i>
                             </button>
                         </div>
-                        <butt
+                        <button type="button" onclick="saveAdminLoginPin()" id="btn-save-admin-pin" class="gold-gradient font-bold px-4 py-2.5 rounded-xl text-xs shrink-0">
+                            O'zgartirish
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Band Sanalar Kalendari va Telegram Guruh -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center font-bold shrink-0">
+                        <i class="fa-solid fa-calendar-xmark"></i>
+                    </div>
+                    <div>
+                        <h3 id="blocked-dates-heading" class="text-lg font-bold gold-text">Band Qilingan Sanalar</h3>
+                        <p id="blocked-dates-desc" class="text-xs text-stone-300/75">Band kunlarni belgilang — mehmon saytida ogohlantirish chiqadi</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input type="date" id="block-date-input" class="bg-[#080807]/85 border border-amber-300/35 rounded-xl px-3 py-2 text-xs text-amber-50">
+                    <select id="block-hall-select" class="bg-[#080807]/95 border border-amber-300/35 rounded-xl px-3 py-2 text-xs text-amber-50">
+                        <option value="all">Barcha zallar</option>
+                        <option value="asosiy">1 - Asosiy Zal</option>
+                        <option value="kabinkalar">2 - Kabinkalar</option>
+                        <option value="vip">3 - VIP Kabinka</option>
+                        <option value="banketniy">4 - Banketniy zalimiz</option>
+                    </select>
+                    <button type="button" onclick="addBlockedDate()" id="btn-add-blocked-date" class="gold-gradient font-bold px-3 py-2 rounded-xl text-xs">
+                        + Band qilish
+                    </button>
+                </div>
+                <div id="blocked-dates-list" class="space-y-2 max-h-44 overflow-y-auto"></div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl gold-gradient flex items-center justify-center font-bold shrink-0">
+                        <i class="fa-brands fa-telegram"></i>
+                    </div>
+                    <div>
+                        <h3 id="tg-security-heading" class="text-lg font-bold gold-text">Telegram Guruhga Yuborish</h3>
+                        <p id="tg-security-desc" class="text-xs text-stone-300/75">Bot tokeni va Telegram guruh ID (-100...) ni kiriting — tasdiqlangan banketlar avtomatik guruhga tushadi</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <input type="text" id="tg-bot-token" value="9180590014:AAGiLXf4ZzGJy21dBCSFV1KkY44TNrIkO8A" placeholder="Telegram Bot Token" class="bg-[#080807]/85 border border-amber-300/35 rounded-xl px-3.5 py-2.5 text-xs text-amber-50">
+                    <input type="text" id="tg-chat-id" value="-1003534045201" placeholder="Telegram Guruh ID (-100...)" class="bg-[#080807]/85 border border-amber-300/35 rounded-xl px-3.5 py-2.5 text-xs text-amber-50">
+                </div>
+                <div class="flex flex-wrap justify-between items-center gap-2.5 pt-1">
+                    <span id="reminder-10d-status" class="text-[11px] text-amber-200/85"><i class="fa-solid fa-bell text-amber-300 mr-1"></i> 10 kun qolgan zakazlar avtomatik eslatiladi</span>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" id="btn-send-10d-reminder" onclick="checkAndSend10DayReminders(true)" class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/40 text-xs font-bold">
+                            <i class="fa-solid fa-bell mr-1"></i> <span>10 kunlik eslatma yuborish</span>
+                        </button>
+                        <button type="button" id="btn-test-tg" onclick="testTelegramGroupMessage()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/40 text-xs font-bold">
+                            <i class="fa-solid fa-paper-plane mr-1"></i> <span>Test xabar</span>
+                        </button>
+                        <button type="button" onclick="saveSecurityAndTelegram()" id="btn-save-tg-security" class="gold-gradient font-bold px-4 py-2 rounded-xl text-xs">
+                            Saqlash
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Zallar Sozlamalari -->
+        <div class="glass-card rounded-3xl p-6 space-y-4">
+            <h3 id="halls-heading" class="text-2xl font-bold gold-text">4 ta Banket Zalini Sozlash (4 ta rasm + 4 ta video)</h3>
+            <div id="admin-halls-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+            <input type="file" id="hall-photos-input" accept="image/*" multiple class="hidden" onchange="uploadHallPhotos(event)">
+            <input type="file" id="hall-videos-input" accept="video/*" multiple class="hidden" onchange="uploadHallVideos(event)">
+        </div>
+
+        <!-- Menyular va Maxsus Takliflar -->
+        <div class="glass-card rounded-3xl p-6 space-y-5">
+            <h3 id="menus-heading" class="text-2xl font-bold gold-text">Menyu Narxlari va Bonus Matni</h3>
+            <div id="admin-menus-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+            <div class="pt-4 border-t border-amber-300/25 grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label id="bonus-uz-label" class="block text-xs text-stone-300 mb-1.5">Asosiy bonus matni (O'zbekcha)</label>
+                    <input type="text" id="bonus-uz" class="w-full bg-[#080807]/85 border border-amber-300/35 rounded-xl px-4 py-2.5 text-sm text-amber-50">
+                </div>
+                <div>
+                    <label id="bonus-ru-label" class="block text-xs text-stone-300 mb-1.5">Asosiy bonus matni (Ruscha)</label>
+                    <input type="text" id="bonus-ru" class="w-full bg-[#080807]/85 border border-amber-300/35 rounded-xl px-4 py-2.5 text-sm text-amber-50">
+                </div>
+            </div>
+
+            <div class="flex justify-end">
+                <button onclick="saveMenusAndBonus()" id="btn-save-menus" class="gold-gradient font-bold px-6 py-3 rounded-xl text-sm flex items-center gap-2 transition">
+                    <i class="fa-solid fa-floppy-disk"></i> <span>Menyu va Bonusni Saqlash</span>
+                </button>
+            </div>
+
+            <div class="pt-5 border-t border-amber-300/25 space-y-4">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <h4 id="special-offers-heading" class="text-xl font-bold gold-text">10 xil Maxsus Takliflar (Bonuslar)</h4>
+                        <p id="special-offers-sub" class="text-xs text-stone-300/75">Istalgan taklifni o'chiring yoki o'zingiz yangisini qo'shing (maks. 10 ta)</p>
+                    </div>
+                    <button type="button" onclick="resetSpecialOffersTo10()" id="btn-restore-offers" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/35 text-xs font-bold">
+                        10 ta standart taklifni tiklash
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 bg-[#080807]/75 p-4 rounded-2xl border border-amber-300/25">
+                    <input type="text" id="new-offer-uz" placeholder="Yangi maxsus taklif (O'zbekcha)..." class="bg-black/80 border border-amber-300/35 rounded-xl px-3.5 py-2.5 text-xs text-amber-50">
+                    <div class="flex gap-2">
+                        <input type="text" id="new-offer-ru" placeholder="Новое спецпредложение (Русский)..." class="flex-1 bg-black/80 border border-amber-300/35 rounded-xl px-3.5 py-2.5 text-xs text-amber-50">
+                        <button type="button" onclick="addSpecialOffer()" id="btn-add-offer" class="gold-gradient font-bold px-4 py-2.5 rounded-xl text-xs shrink-0">+ Qo'shish</button>
+                    </div>
+                </div>
+
+                <div id="special-offers-admin-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+            </div>
+        </div>
+
+        <!-- Band Qilingan Arizalar -->
+        <div class="glass-card-gold rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-3 flex-wrap">
+                <h3 id="bookings-heading" class="text-2xl font-bold gold-text">Band Qilingan Arizalar</h3>
+                <button onclick="clearBookings()" id="btn-clear-bookings" class="px-3.5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/30 text-rose-200 border border-rose-400/35 text-xs font-bold transition">
+                    Arizalarni tozalash
+                </button>
+            </div>
+            <div id="admin-bookings-list" class="space-y-3 text-sm"></div>
+        </div>
+
+    </main>
+
+    <div id="toast" class="fixed top-20 right-5 z-50 bg-amber-600 text-white px-5 py-3 rounded-xl shadow-xl text-sm font-medium hidden transition-all"></div>
+
+    <script>
+        const ADMIN_CONFIG_STORAGE_KEY = 'gijduvon_golden_admin_config_v1';
+        const BOOKINGS_STORAGE_KEY = 'gijduvon_golden_bookings_v1';
+        const REMINDERS_LOG_STORAGE_KEY = 'gijduvon_golden_reminders_sent_v1';
+        const CUSTOM_LOGO_STORAGE_KEY = 'gijduvon_golden_custom_logo';
+        const CUSTOM_OVERVIEW_STORAGE_KEY = 'gijduvon_golden_overview_slides_v1';
+        const DEFAULT_OVERVIEW_SLIDES = [
+            "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80",
+            "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+        ];
+        let overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+        const DEFAULT_MANAGER_CODE = '0111';
+        const DEFAULT_ADMIN_PIN = '0111';
+        const DEFAULT_BOT_TOKEN = '9180590014:AAGiLXf4ZzGJy21dBCSFV1KkY44TNrIkO8A';
+        const DEFAULT_CHAT_ID = '-1003534045201';
+
+        let lang = 'uz';
+        let activeHallId = null;
+        let managerCode = DEFAULT_MANAGER_CODE;
+        let adminLoginPin = DEFAULT_ADMIN_PIN;
+        let telegramBot = { token: DEFAULT_BOT_TOKEN, chatId: DEFAULT_CHAT_ID };
+        let blockedDates = [];
+
+        const DEFAULT_SPECIAL_OFFERS = [
+            { id: 'so_1', uz: "100+ mehmon uchun 3 qavatli bayram torti sovg'a!", ru: "При заказе от 100 гостей — 3-ярусный торт в подарок!" },
+            { id: 'so_2', uz: "Kelinchak va kuyov stoli uchun maxsus gul bezagi", ru: "Праздничное цветочное оформление стола молодожёнов" },
+            { id: 'so_3', uz: "Banketniy zalda DJ va professional akustika bepul", ru: "DJ и профессиональная акустика в банкетном зале бесплатно" },
+            { id: 'so_4', uz: "Tug'ilgan kun egalariga menejer Baxtiyorov Bahodir kodi bilan 5% chegirma", ru: "Именинникам скидка 5% по коду менеджера Бахтиёрова Баходира" },
+            { id: 'so_5', uz: "Mehmonlarni kutib olish uchun bepul choy va shirinlik furshati", ru: "Приветственный фуршет с чаем и сладостями для гостей" },
+            { id: 'so_6', uz: "150+ mehmon uchun maxsus LED ekran va fotozona", ru: "При заказе от 150 гостей — LED-экран и фотозона" },
+            { id: 'so_7', uz: "VIP kabinka mehmonlari uchun alohida shaxsiy ofitsiant", ru: "Персональный официант для гостей VIP-кабинки" },
+            { id: 'so_8', uz: "Avtoturargoh va qo'riqlash xizmati barcha mehmonlar uchun bepul", ru: "Охраняемая парковка бесплатно для всех гостей" },
+            { id: 'so_9', uz: "Sunnat to'y va beshik to'ylarga milliy karnay-surnay kutib olishi", ru: "Торжественная встреча с карнай-сурнай для семейных праздников" },
+            { id: 'so_10', uz: "Iftorlik tadbirlarida xurmo, zam-zam suvi va issiq nonlar sovg'a", ru: "На ифтар — финики, вода и горячие лепёшки в подарок" }
+        ];
+        let specialOffers = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_OFFERS));
+
+        const defaultHalls = [
+            { id: 'asosiy', name: { uz: '1 - Asosiy Zal', ru: '1 - Основной Зал' }, minGuests: 100, maxGuests: 150, servicePercent: 15, rentPrice: 0, photos: [], videos: [] },
+            { id: 'kabinkalar', name: { uz: '2 - Kabinkalar', ru: '2 - Кабинки' }, minGuests: 8, maxGuests: 10, servicePercent: 20, rentPrice: 0, photos: [], videos: [] },
+            { id: 'vip', name: { uz: '3 - VIP Kabinka', ru: '3 - VIP Кабинка' }, minGuests: 10, maxGuests: 16, servicePercent: 20, rentPrice: 0, photos: [], videos: [] },
+            { id: 'banketniy', name: { uz: '4 - Banketniy zalimiz', ru: '4 - Банкетный зал' }, minGuests: 80, maxGuests: 100, servicePercent: 20, rentPrice: 0, photos: [], videos: [] }
+        ];
+
+        const defaultMenus = [
+            { id: 'golden_220', name: { uz: 'Новогодний меню (220 ming)', ru: 'Новогодний меню (220 тыс.)' }, price: 221880 },
+            { id: 'golden_250', name: { uz: 'Новогодний меню (250 ming)', ru: 'Новогодний меню (250 тыс.)' }, price: 245160 },
+            { id: 'golden_300', name: { uz: 'Новогодний меню (300 ming)', ru: 'Новогодний меню (300 тыс.)' }, price: 299820 },
+            { id: 'golden_400', name: { uz: 'Новогодний меню (400 ming)', ru: 'Новогодний меню (400 тыс.)' }, price: 399360 },
+            { id: 'golden_500', name: { uz: 'Новогодний меню (500 ming)', ru: 'Новогодний меню (500 тыс.)' }, price: 499440 },
+            { id: 'golden_600', name: { uz: 'Новогодний меню (600 ming)', ru: 'Новогодний меню (600 тыс.)' }, price: 598560 }
+        ];
+
+        let halls = JSON.parse(JSON.stringify(defaultHalls));
+        let menus = JSON.parse(JSON.stringify(defaultMenus));
+        let bonus = {
+            uz: "100 dan ortiq mehmon uchun kelin-kuyov yoki yubilyar nomiga 3 qavatli bayram torti sovg'a!",
+            ru: "При заказе от 100 гостей — 3-ярусный праздничный торт в подарок!"
+        };
+
+        function setLanguage(newLang) {
+            lang = newLang;
+            document.documentElement.lang = newLang;
+            const uzBtn = document.getElementById('lang-uz');
+            const ruBtn = document.getElementById('lang-ru');
+            if (newLang === 'uz') {
+                uzBtn.classList.add('tab-active'); uzBtn.classList.remove('text-stone-300');
+                ruBtn.classList.remove('tab-active'); ruBtn.classList.add('text-stone-300');
+            } else {
+                ruBtn.classList.add('tab-active'); ruBtn.classList.remove('text-stone-300');
+                uzBtn.classList.remove('tab-active'); uzBtn.classList.add('text-stone-300');
+            }
+            renderAll();
+        }
+
+        function formatMoney(amount) {
+            return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (lang === 'uz' ? " so'm" : " сум");
+        }
+
+        function formatMoneyUz(amount) {
+            return Math.round(amount).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+        }
+
+        function toggleInputVisibility(inputId, btnEl) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isPass = input.type === 'password';
+            input.type = isPass ? 'text' : 'password';
+            btnEl.innerHTML = `<i class="fa-solid ${isPass ? 'fa-eye-slash' : 'fa-eye'}"></i>`;
+        }
+
+        function loadConfig() {
+            try {
+                const raw = localStorage.getItem(ADMIN_CONFIG_STORAGE_KEY);
+                if (!raw) return;
+                const parsed = JSON.parse(raw);
+                if (typeof parsed.managerCode === 'string' && parsed.managerCode.trim()) managerCode = parsed.managerCode.trim();
+                if (typeof parsed.adminLoginPin === 'string' && parsed.adminLoginPin.trim()) adminLoginPin = parsed.adminLoginPin.trim();
+                if (parsed.telegramBot) telegramBot = { token: (parsed.telegramBot.token || DEFAULT_BOT_TOKEN).trim(), chatId: (parsed.telegramBot.chatId || DEFAULT_CHAT_ID).trim() };
+                if (Array.isArray(parsed.blockedDates)) blockedDates = parsed.blockedDates;
+
+                if (Array.isArray(parsed.halls)) {
+                    parsed.halls.forEach(sh => {
+                        const t = halls.find(h => h.id === sh.id);
+                        if (t) {
+                            if (typeof sh.minGuests === 'number') t.minGuests = sh.minGuests;
+                            if (typeof sh.maxGuests === 'number') t.maxGuests = sh.maxGuests;
+                            if (typeof sh.servicePercent === 'number') t.servicePercent = sh.servicePercent;
+                            if (typeof sh.rentPrice === 'number') t.rentPrice = sh.rentPrice;
+                            if (Array.isArray(sh.photos)) t.photos = sh.photos.slice(0, 4);
+                            if (Array.isArray(sh.videos)) t.videos = sh.videos.slice(0, 4);
+                        }
+                    });
+                }
+                if (Array.isArray(parsed.menus)) {
+                    parsed.menus.forEach(sm => {
+                        const t = menus.find(m => m.id === sm.id);
+                        if (t && typeof sm.price === 'number') t.price = sm.price;
+                    });
+                }
+                if (parsed.bonus) bonus = { ...bonus, ...parsed.bonus };
+                if (Array.isArray(parsed.specialOffers)) specialOffers = parsed.specialOffers;
+            } catch (e) {}
+            try {
+                const rawSlides = localStorage.getItem(CUSTOM_OVERVIEW_STORAGE_KEY);
+                if (rawSlides) {
+                    const parsedSlides = JSON.parse(rawSlides);
+                    if (Array.isArray(parsedSlides) && parsedSlides.length > 0) overviewSlides = parsedSlides;
+                }
+            } catch (e) {}
+        }
+
+        function saveConfig() {
+            try {
+                localStorage.setItem(ADMIN_CONFIG_STORAGE_KEY, JSON.stringify({
+                    managerCode,
+                    adminLoginPin,
+                    telegramBot,
+                    blockedDates,
+                    halls: halls.map(h => ({ id: h.id, minGuests: h.minGuests, maxGuests: h.maxGuests, servicePercent: h.servicePercent, rentPrice: h.rentPrice, photos: (h.photos || []).slice(0, 4), videos: (h.videos || []).slice(0, 4) })),
+                    menus: menus.map(m => ({ id: m.id, price: m.price })),
+                    bonus,
+                    specialOffers: specialOffers.slice(0, 10)
+                }));
+            } catch (e) {}
+        }
+
+        function unlockAdminPanel() {
+            const entered = (document.getElementById('admin-login-pin').value || '').trim();
+            if (entered === adminLoginPin || entered === managerCode) {
+                document.getElementById('admin-lock-screen').classList.add('hidden');
+                toast(lang === 'uz' ? "Boshqaruv paneliga xush kelibsiz!" : "Добро пожаловать в панель управления!");
+            } else {
+                const box = document.getElementById('pin-display-box');
+                if (box) {
+                    box.classList.add('border-rose-500');
+                    setTimeout(() => box.classList.remove('border-rose-500'), 700);
+                }
+                clearPinDigits();
+                toast(lang === 'uz' ? "PIN-kod noto'g'ri!" : "Неверный PIN-код!");
+            }
+        }
+
+        function syncPinDotsFromInput() {
+            const val = document.getElementById('admin-login-pin').value || '';
+            for (let i = 0; i < 4; i++) {
+                const dot = document.getElementById(`pin-dot-${i}`);
+                if (!dot) continue;
+                if (i < val.length) {
+                    dot.className = 'w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_10px_rgba(252,211,77,0.9)] transition-all';
+                } else {
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-100/25 transition-all';
+                }
+            }
+            if (val.length >= adminLoginPin.length && (val === adminLoginPin || val === managerCode)) {
+                setTimeout(unlockAdminPanel, 150);
+            } else if (val.length >= 4 && adminLoginPin.length === 4) {
+                setTimeout(unlockAdminPanel, 180);
+            }
+        }
+
+        function pressPinDigit(digit) {
+            const input = document.getElementById('admin-login-pin');
+            if (!input) return;
+            if (input.value.length >= Math.max(4, adminLoginPin.length)) return;
+            input.value += digit;
+            syncPinDotsFromInput();
+        }
+
+        function backspacePinDigit() {
+            const input = document.getElementById('admin-login-pin');
+            if (!input) return;
+            input.value = input.value.slice(0, -1);
+            syncPinDotsFromInput();
+        }
+
+        function clearPinDigits() {
+            const input = document.getElementById('admin-login-pin');
+            if (!input) return;
+            input.value = '';
+            syncPinDotsFromInput();
+        }
+
+        function saveManagerCode() {
+            const val = (document.getElementById('manager-discount-code-admin').value || '').trim();
+            if (!val) {
+                toast(lang === 'uz' ? "Menejer kodini kiriting!" : "Введите код менеджера!");
+                return;
+            }
+            managerCode = val;
+            saveConfig();
+            toast(lang === 'uz' ? "Menejer Baxtiyorov Bahodir kodi yangilandi!" : "Код менеджера Бахтиёрова Баходира обновлён!");
+        }
+
+        function saveAdminLoginPin() {
+            const val = (document.getElementById('admin-pin-setting').value || '').trim();
+            if (!val) {
+                toast(lang === 'uz' ? "Yangi kirish parolini kiriting!" : "Введите новый пароль входа!");
+                return;
+            }
+            adminLoginPin = val;
+            saveConfig();
+            toast(lang === 'uz' ? "Boshqaruv paneli kirish paroli yangilandi!" : "Пароль входа в панель управления обновлён!");
+        }
+
+        function addBlockedDate() {
+            const dateVal = document.getElementById('block-date-input').value;
+            const hallId = document.getElementById('block-hall-select').value;
+            if (!dateVal) { toast(lang === 'uz' ? "Sanani tanlang!" : "Выберите дату!"); return; }
+            blockedDates.push({ id: 'bd_' + Date.now(), date: dateVal, hallId });
+            saveConfig();
+            renderBlockedDates();
+            toast(lang === 'uz' ? "Sana band qilindi!" : "Дата заблокирована!");
+        }
+
+        function removeBlockedDate(id) {
+            blockedDates = blockedDates.filter(b => b.id !== id);
+            saveConfig();
+            renderBlockedDates();
+        }
+
+        function renderBlockedDates() {
+            const box = document.getElementById('blocked-dates-list');
+            if (!box) return;
+            if (!blockedDates.length) {
+                box.innerHTML = `<p class="text-xs text-stone-400">${lang === 'uz' ? "Band qilingan sanalar yo'q." : "Занятых дат нет."}</p>`;
+                return;
+            }
+            box.innerHTML = blockedDates.map(b => {
+                const h = halls.find(x => x.id === b.hallId);
+                const hallLabel = h ? h.name[lang] : (lang === 'uz' ? 'Barcha zallar' : 'Все залы');
+                return `
+                <div class="bg-[#080807]/85 border border-amber-300/25 rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                    <span class="text-amber-100"><b>${b.date}</b> • ${hallLabel}</span>
+                    <button type="button" onclick="removeBlockedDate('${b.id}')" class="text-rose-300 hover:text-rose-200 px-2 py-1"><i class="fa-solid fa-trash"></i></button>
+                </div>`;
+            }).join('');
+        }
+
+        function saveSecurityAndTelegram() {
+            telegramBot.token = (document.getElementById('tg-bot-token').value || DEFAULT_BOT_TOKEN).trim();
+            telegramBot.chatId = (document.getElementById('tg-chat-id').value || DEFAULT_CHAT_ID).trim();
+            saveConfig();
+            toast(lang === 'uz' ? "Telegram guruh sozlamalari saqlandi!" : "Настройки Telegram группы сохранены!");
+        }
+
+        function testTelegramGroupMessage() {
+            saveSecurityAndTelegram();
+            if (!telegramBot.token || !telegramBot.chatId) {
+                toast(lang === 'uz' ? "Avval Bot Token va Telegram Guruh ID ni kiriting!" : "Сначала введите Bot Token и ID группы Telegram!");
+                return;
+            }
+            fetch(`https://api.telegram.org/bot${encodeURIComponent(telegramBot.token)}/sendMessage`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chat_id: telegramBot.chatId,
+                    text: "👑 *G'IJDUVON GOLDEN RESTAURANT* 👑\n✨ _VIP Banket Tizimi Ulandi_\n━━━━━━━━━━━━━━━━━━━━━\n✅ Telegram guruh muvaffaqiyatli ulandi! Endi tasdiqlangan barcha VIP banketlar va zalog hisobotlari shu guruhga keladi.",
+                    parse_mode: 'Markdown'
+                })
+            }).then(res => res.json()).then(data => {
+                if (data && data.ok) {
+                    toast(lang === 'uz' ? "Test xabar Telegram guruhga yuborildi!" : "Тестовое сообщение отправлено в группу Telegram!");
+                } else {
+                    toast(lang === 'uz' ? "Xatolik! Botni guruhga admin qilib qo'shing va ID ni tekshiring." : "Ошибка! Добавьте бота администратором в группу и проверьте ID.");
+                }
+            }).catch(() => {
+                toast(lang === 'uz' ? "Internet yoki Telegram API bilan aloqa xatosi!" : "Ошибка соединения с Telegram API!");
+            });
+        }
+
+        function getDaysUntilEvent(dateStr) {
+            if (!dateStr) return null;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            const parts = dateStr.split('-').map(Number);
+            if (parts.length !== 3) return null;
+            const target = new Date(parts[0], parts[1] - 1, parts[2]);
+            target.setHours(0, 0, 0, 0);
+            return Math.round((target - today) / (1000 * 60 * 60 * 24));
+        }
+
+        function checkAndSend10DayReminders(manual = false) {
+            if (!telegramBot.token || !telegramBot.chatId) {
+                if (manual) toast(lang === 'uz' ? "Avval Bot Token va Telegram Guruh ID ni kiriting!" : "Сначала введите Bot Token и ID группы!");
+                return;
+            }
+            let list = [];
+            let sentLog = {};
+            try {
+                list = JSON.parse(localStorage.getItem(BOOKINGS_STORAGE_KEY) || '[]');
+                sentLog = JSON.parse(localStorage.getItem(REMINDERS_LOG_STORAGE_KEY) || '{}');
+            } catch (e) {}
+
+            const todayKey = new Date().toISOString().split('T')[0];
+            const upcoming = list.filter(b => {
+                const daysLeft = getDaysUntilEvent(b.date);
+                return daysLeft !== null && daysLeft >= 0 && daysLeft <= 10;
+            });
+
+            if (!upcoming.length) {
+                if (manual) toast(lang === 'uz' ? "10 kun ichida kutilayotgan tasdiqlangan zakazlar topilmadi." : "Подтверждённых заказов в ближайшие 10 дней нет.");
+                return;
+            }
+
+            let sentCount = 0;
+            upcoming.forEach((b, idx) => {
+                const daysLeft = getDaysUntilEvent(b.date);
+                const uniqueKey = `${b.name}_${b.phone}_${b.date}_${todayKey}`;
+                if (!manual && sentLog[uniqueKey]) return;
+
+                const dayText = daysLeft === 0
+                    ? "🔥 BUGUN TADBIR KUNI!"
+                    : `⏳ Tadbirgacha ${daysLeft} kun qoldi!`;
+
+                const zalogVal = b.zalogAmount || 0;
+                const remVal = typeof b.remainingTotal === 'number' ? b.remainingTotal : Math.max(0, (b.total || 0) - zalogVal);
+
+                const text = [
+                    `🔔 *VIP BANKET ESLATMASI* 🔔`,
+                    `${dayText}`,
+                    `━━━━━━━━━━━━━━━━━━━━━`,
+                    `🏛 *G'IJDUVON GOLDEN RESTAURANT*`,
+                    `👤 *Buyurtmachi:* ${b.name}`,
+                    `📞 *Telefon:* \`${b.phone}\``,
+                    `📅 *Tadbir sanasi:* *${b.date}*`,
+                    `🎊 *Tadbir turi:* ${b.eventType}`,
+                    `━━━━━━━━━━━━━━━━━━━━━`,
+                    `🏰 *Zal:* ${b.hall}`,
+                    `👥 *Mehmonlar:* *${b.guests} kishi*`,
+                    `🍽 *Menyu:* ${b.menu}`,
+                    `━━━━━━━━━━━━━━━━━━━━━`,
+                    `💰 *Umumiy summa:* *${formatMoneyUz(b.total)}*`,
+                    zalogVal > 0 ? `💵 *Zalog to'langan:* ${formatMoneyUz(zalogVal)} ✅` : `⚠️ *Zalog:* Kiritilmagan (0 so'm)`,
+                    `📌 *Qoldiq summa:* *${formatMoneyUz(remVal)}*`,
+                    `━━━━━━━━━━━━━━━━━━━━━`,
+                    `🛡 *Mas'ul menejer:* Baxtiyorov Bahodir`
+                ].join('\n');
+
+                sentLog[uniqueKey] = true;
+                sentCount++;
+
+                setTimeout(() => {
+                    fetch(`https://api.telegram.org/bot${encodeURIComponent(telegramBot.token)}/sendMessage`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            chat_id: telegramBot.chatId,
+                            text,
+                            parse_mode: 'Markdown'
+                        })
+                    }).catch(() => {});
+                }, idx * 400);
+            });
+
+            try { localStorage.setItem(REMINDERS_LOG_STORAGE_KEY, JSON.stringify(sentLog)); } catch (e) {}
+
+            if (sentCount > 0) {
+                toast(lang === 'uz' ? `${sentCount} ta zakaz bo'yicha 10 kunlik eslatma guruhga yuborildi!` : `Отправлено напоминаний в группу: ${sentCount}`);
+            } else if (manual) {
+                toast(lang === 'uz' ? "Bugun barcha eslatmalar allaqachon yuborilgan." : "Сегодня все напоминания уже отправлены.");
+            }
+        }
+
+        function triggerHallPhotos(id) { activeHallId = id; const i = document.getElementById('hall-photos-input'); i.value = ''; i.click(); }
+        function triggerHallVideos(id) { activeHallId = id; const i = document.getElementById('hall-videos-input'); i.value = ''; i.click(); }
+
+        function uploadHallPhotos(e) {
+            const files = Array.from(e.target.files || []);
+            const hall = halls.find(h => h.id === activeHallId);
+            if (!hall || !files.length) return;
+            const remaining = 4 - (hall.photos ? hall.photos.length : 0);
+            if (remaining <= 0) { toast(lang === 'uz' ? "Maksimal 4 ta rasm yuklangan!" : "Уже загружено максимум 4 фото!"); return; }
+            files.slice(0, remaining).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    if (!Array.isArray(hall.photos)) hall.photos = [];
+                    if (hall.photos.length < 4) { hall.photos.push(ev.target.result); saveConfig(); renderAll(); }
+                };
+                reader.readAsDataURL(file);
+            });
+            toast(lang === 'uz' ? "Zal rasmlari qo'shildi!" : "Фото зала добавлены!");
+        }
+
+        function uploadHallVideos(e) {
+            const files = Array.from(e.target.files || []);
+            const hall = halls.find(h => h.id === activeHallId);
+            if (!hall || !files.length) return;
+            const remaining = 4 - (hall.videos ? hall.videos.length : 0);
+            if (remaining <= 0) { toast(lang === 'uz' ? "Maksimal 4 ta video yuklangan!" : "Уже загружено максимум 4 видео!"); return; }
+            files.slice(0, remaining).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    if (!Array.isArray(hall.videos)) hall.videos = [];
+                    if (hall.videos.length < 4) { hall.videos.push(ev.target.result); saveConfig(); renderAll(); }
+                };
+                reader.readAsDataURL(file);
+            });
+            toast(lang === 'uz' ? "Zal videolari qo'shildi!" : "Видео зала добавлены!");
+        }
+
+        function removeHallPhoto(hallId, idx) { const hall = halls.find(h => h.id === hallId); if (!hall) return; hall.photos.splice(idx, 1); saveConfig(); renderAll(); }
+        function removeHallVideo(hallId, idx) { const hall = halls.find(h => h.id === hallId); if (!hall) return; hall.videos.splice(idx, 1); saveConfig(); renderAll(); }
+
+        function renderAll() {
+            document.getElementById('btn-open-guest').innerText = lang === 'uz' ? 'Mehmon saytini ochish' : 'Открыть сайт гостя';
+            document.getElementById('btn-reset-all').innerText = lang === 'uz' ? 'Asl holat' : 'Сбросить всё';
+            document.getElementById('media-logo-title').innerText = lang === 'uz' ? 'Restoran Logotipi' : 'Логотип Ресторана';
+            document.getElementById('media-logo-desc').innerText = lang === 'uz' ? 'Mehmon saytidagi asosiy logotip rasmini yuklash' : 'Загрузка логотипа для сайта гостей';
+            document.getElementById('media-overview-title').innerText = lang === 'uz' ? 'Restoran Obzori Rasmlari' : 'Фото Обзора Ресторана';
+            document.getElementById('media-overview-desc').innerText = lang === 'uz' ? "Mehmon saytida avtomatik slayd-shou bo'lib aylanadi" : 'Автоматическое слайд-шоу на сайте гостей';
+            document.getElementById('btn-logo-up').innerText = lang === 'uz' ? 'Yuklash' : 'Загрузить';
+            document.getElementById('btn-logo-rst').innerText = lang === 'uz' ? 'Tiklash' : 'Сбросить';
+            document.getElementById('btn-overview-up').innerText = lang === 'uz' ? "+ Rasm qo'shish" : '+ Добавить фото';
+            document.getElementById('btn-overview-rst').innerText = lang === 'uz' ? 'Tiklash' : 'Сбросить';
+            renderOverviewAdminGrid();
+
+            document.getElementById('codes-section-heading').innerText = lang === 'uz' ? "Parollar va Maxfiy Kodlarni O'zgartirish" : "Изменение Паролей и Секретных Кодов";
+            document.getElementById('codes-section-desc').innerText = lang === 'uz' ? "Boshqaruv paneliga kirish paroli hamda menejer Baxtiyorov Bahodir tasdiqlash kodini istalgan vaqt o'zgartiring" : "Изменяйте пароль входа в панель управления и код подтверждения менеджера Бахтиёрова Баходира";
+            document.getElementById('mgr-card-title').innerHTML = `<i class="fa-solid fa-user-shield text-amber-300 mr-1.5"></i>${lang === 'uz' ? 'Menejer Baxtiyorov Bahodir kodi' : 'Код менеджера Бахтиёрова Баходира'}`;
+            document.getElementById('mgr-card-hint').innerText = lang === 'uz' ? "Tug'ilgan kun 5% chegirmasi, zalog qabul qilish va banketni yakuniy tasdiqlash kodi" : "Код для скидки 5%, подтверждения залога и финального подтверждения банкета";
+            document.getElementById('btn-save-manager-code').innerText = lang === 'uz' ? "O'zgartirish" : "Изменить";
+
+            document.getElementById('admin-pin-card-title').innerHTML = `<i class="fa-solid fa-lock text-amber-300 mr-1.5"></i>${lang === 'uz' ? 'Boshqaruv paneli kirish paroli' : 'Пароль входа в панель управления'}`;
+            document.getElementById('admin-pin-card-hint').innerText = lang === 'uz' ? "Ushbu boshqaruv sahifasiga kirishda so'raladigan maxfiy parol / PIN-kod" : "Секретный пароль / PIN-код для входа в эту панель управления";
+            document.getElementById('btn-save-admin-pin').innerText = lang === 'uz' ? "O'zgartirish" : "Изменить";
+
+            document.getElementById('blocked-dates-heading').innerText = lang === 'uz' ? "Band Qilingan Sanalar" : "Забронированные Даты";
+            document.getElementById('blocked-dates-desc').innerText = lang === 'uz' ? "Band kunlarni belgilang — mehmon saytida ogohlantirish chiqadi" : "Укажите занятые даты — на сайте гостя появится предупреждение";
+            document.getElementById('btn-add-blocked-date').innerText = lang === 'uz' ? "+ Band qilish" : "+ Занять дату";
+
+            document.getElementById('tg-security-heading').innerText = lang === 'uz' ? "Telegram Guruhga Yuborish" : "Отправка в Telegram Группу";
+            document.getElementById('tg-security-desc').innerText = lang === 'uz' ? "Bot tokeni va Telegram guruh ID (-100...) ni kiriting — tasdiqlangan banketlar avtomatik guruhga tushadi" : "Введите токен бота и ID группы Telegram (-100...) — подтверждённые банкеты отправятся в группу";
+            document.getElementById('reminder-10d-status').innerHTML = `<i class="fa-solid fa-bell text-amber-300 mr-1"></i> ${lang === 'uz' ? '10 kun qolgan zakazlar avtomatik eslatiladi' : 'Автонапоминание за 10 дней до банкета'}`;
+            document.getElementById('btn-send-10d-reminder').querySelector('span').innerText = lang === 'uz' ? '10 kunlik eslatma yuborish' : 'Отправить напоминание (10 дн.)';
+            document.getElementById('btn-test-tg').querySelector('span').innerText = lang === 'uz' ? 'Test xabar' : 'Тест';
+            document.getElementById('btn-save-tg-security').innerText = lang === 'uz' ? 'Saqlash' : 'Сохранить';
+
+            document.getElementById('halls-heading').innerText = lang === 'uz' ? '4 ta Banket Zalini Sozlash (4 ta rasm + 4 ta video)' : 'Настройка 4 Банкетных Залов (4 фото + 4 видео)';
+            document.getElementById('menus-heading').innerText = lang === 'uz' ? 'Menyu Narxlari va Bonus Matni' : 'Цены Меню и Текст Бонуса';
+            document.getElementById('btn-save-menus').querySelector('span').innerText = lang === 'uz' ? 'Menyu va Bonusni Saqlash' : 'Сохранить Меню и Бонус';
+            document.getElementById('special-offers-heading').innerText = lang === 'uz' ? '10 xil Maxsus Takliflar (Bonuslar)' : '10 Специальных Предложений (Бонусы)';
+            document.getElementById('special-offers-sub').innerText = lang === 'uz' ? "Istalgan taklifni o'chiring yoki o'zingiz yangisini qo'shing (maks. 10 ta)" : 'Удаляйте любые предложения или добавляйте свои (макс. 10)';
+            document.getElementById('btn-restore-offers').innerText = lang === 'uz' ? '10 ta standart taklifni tiklash' : 'Восстановить 10 стандартных';
+            document.getElementById('btn-add-offer').innerText = lang === 'uz' ? "+ Qo'shish" : '+ Добавить';
+            document.getElementById('bookings-heading').innerText = lang === 'uz' ? 'Band Qilingan Arizalar' : 'Заявки на Бронирование';
+            document.getElementById('btn-clear-bookings').innerText = lang === 'uz' ? 'Arizalarni tozalash' : 'Очистить заявки';
+
+            document.getElementById('admin-halls-list').innerHTML = halls.map(h => {
+                const photos = h.photos || [];
+                const videos = h.videos || [];
+                return `
+                <div class="bg-[#080807]/85 border border-amber-300/30 rounded-2xl p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div>
+                            <h4 class="font-bold text-amber-100 text-base">${h.name[lang]}</h4>
+                            <p class="text-xs text-amber-200/80">${h.minGuests}-${h.maxGuests} ${lang === 'uz' ? 'kishilik' : 'гостей'} • ${lang === 'uz' ? 'Xizmat haqi' : 'Обслуживание'}: ${h.servicePercent}%</p>
+                        </div>
+                        <span class="text-xs font-bold text-amber-300">${photos.length}/4 📷 • ${videos.length}/4 🎬</span>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-2">
+                        <div>
+                            <label class="block text-[11px] text-stone-300/80 mb-1">${lang === 'uz' ? 'Maks. mehmon' : 'Макс. гостей'}</label>
+                            <input type="number" id="h-max-${h.id}" value="${h.maxGuests}" class="w-full bg-black/80 border border-amber-300/35 rounded-xl px-3 py-2 text-sm text-amber-50">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-stone-300/80 mb-1">${lang === 'uz' ? 'Xizmat (%)' : 'Сервис (%)'}</label>
+                            <input type="number" id="h-srv-${h.id}" value="${h.servicePercent}" class="w-full bg-black/80 border border-amber-300/35 rounded-xl px-3 py-2 text-sm text-amber-50">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] text-stone-300/80 mb-1">${lang === 'uz' ? 'Ijara' : 'Аренда'}</label>
+                            <input type="number" id="h-rent-${h.id}" value="${h.rentPrice}" class="w-full bg-black/80 border border-amber-300/35 rounded-xl px-3 py-2 text-sm text-amber-50">
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] text-amber-200 font-semibold">${lang === 'uz' ? 'Rasmlar (4 tagacha)' : 'Фото (до 4)'}</span>
+                            <button type="button" onclick="triggerHallPhotos('${h.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/30 text-[11px] font-semibold">
+                                + ${lang === 'uz' ? 'Rasm yuklash' : 'Загрузить фото'}
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            ${photos.map((src, idx) => `
+                                <div class="relative h-14 rounded-lg overflow-hidden border border-amber-300/35 bg-black">
+                                    <img src="${src}" class="w-full h-full object-cover">
+                                    <button type="button" onclick="removeHallPhoto('${h.id}', ${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center">×</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] text-amber-200 font-semibold">${lang === 'uz' ? 'Videolar (4 tagacha)' : 'Видео (до 4)'}</span>
+                            <button type="button" onclick="triggerHallVideos('${h.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/30 text-[11px] font-semibold">
+                                + ${lang === 'uz' ? 'Video yuklash' : 'Загрузить видео'}
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-4 gap-2">
+                            ${videos.map((src, idx) => `
+                                <div class="relative h-14 rounded-lg overflow-hidden border border-amber-300/35 bg-black">
+                                    <video src="${src}" class="w-full h-full object-cover"></video>
+                                    <button type="button" onclick="removeHallVideo('${h.id}', ${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center">×</button>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <button onclick="saveHall('${h.id}')" class="w-full py-2 rounded-xl gold-gradient text-xs font-bold">
+                        ${lang === 'uz' ? 'Zalni saqlash' : 'Сохранить зал'}
+                    </button>
+                </div>`;
+            }).join('');
+
+            document.getElementById('admin-menus-list').innerHTML = menus.map(m => `
+                <div class="bg-[#080807]/85 border border-amber-300/30 rounded-2xl p-4 space-y-2">
+                    <div class="flex justify-between items-center">
+                        <h4 class="font-bold text-amber-100 text-sm">${m.name[lang]}</h4>
+                        <span class="text-xs text-amber-200 font-bold">${formatMoney(m.price)}</span>
+                    </div>
+                    <input type="number" id="m-price-${m.id}" value="${m.price}" class="w-full bg-black/80 border border-amber-300/35 rounded-xl px-3 py-2 text-sm text-amber-50">
+                </div>
+            `).join('');
+
+            document.getElementById('manager-discount-code-admin').value = managerCode;
+            document.getElementById('admin-pin-setting').value = adminLoginPin;
+            document.getElementById('tg-bot-token').value = telegramBot.token || DEFAULT_BOT_TOKEN;
+            document.getElementById('tg-chat-id').value = telegramBot.chatId || DEFAULT_CHAT_ID;
+            document.getElementById('bonus-uz').value = bonus.uz;
+            document.getElementById('bonus-ru').value = bonus.ru;
+            renderBlockedDates();
+            renderSpecialOffersAdmin();
+            renderBookings();
+        }
+
+        function renderSpecialOffersAdmin() {
+            const box = document.getElementById('special-offers-admin-list');
+            if (!box) return;
+            if (!specialOffers.length) {
+                box.innerHTML = `<p class="text-xs text-stone-400 col-span-2">${lang === 'uz' ? "Hozircha maxsus takliflar yo'q." : "Специальных предложений пока нет."}</p>`;
+                return;
+            }
+            box.innerHTML = specialOffers.map((item, idx) => `
+                <div class="bg-[#080807]/85 border border-amber-300/30 rounded-2xl p-3.5 flex items-start justify-between gap-3">
+                    <div class="text-xs space-y-1">
+                        <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/35">#${idx + 1}</span>
+                        <p class="font-semibold text-amber-50">${item.uz}</p>
+                        <p class="text-stone-300/75">${item.ru}</p>
+                    </div>
+                    <button type="button" onclick="deleteSpecialOffer('${item.id}')" class="w-8 h-8 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 text-rose-200 border border-rose-400/35 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-trash text-xs"></i>
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function addSpecialOffer() {
+            if (specialOffers.length >= 10) { toast(lang === 'uz' ? "Maksimal 10 ta maxsus taklif qo'shish mumkin!" : "Максимум 10 специальных предложений!"); return; }
+            const uzVal = document.getElementById('new-offer-uz').value.trim();
+            const ruVal = document.getElementById('new-offer-ru').value.trim();
+            if (!uzVal && !ruVal) return;
+            specialOffers.push({ id: 'so_' + Date.now(), uz: uzVal || ruVal, ru: ruVal || uzVal });
+            document.getElementById('new-offer-uz').value = '';
+            document.getElementById('new-offer-ru').value = '';
+            saveConfig();
+            renderSpecialOffersAdmin();
+            toast(lang === 'uz' ? "Yangi maxsus taklif qo'shildi!" : "Новое спецпредложение добавлено!");
+        }
+
+        function deleteSpecialOffer(id) {
+            specialOffers = specialOffers.filter(o => o.id !== id);
+            saveConfig();
+            renderSpecialOffersAdmin();
+            toast(lang === 'uz' ? "Maxsus taklif o'chirildi!" : "Спецпредложение удалено!");
+        }
+
+        function resetSpecialOffersTo10() {
+            specialOffers = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_OFFERS));
+            saveConfig();
+            renderSpecialOffersAdmin();
+            toast(lang === 'uz' ? "10 ta standart maxsus taklif tiklandi!" : "10 стандартных предложений восстановлены!");
+        }
+
+        function saveHall(id) {
+            const hall = halls.find(h => h.id === id);
+            if (!hall) return;
+            const maxVal = parseInt(document.getElementById(`h-max-${id}`).value, 10);
+            const srvVal = parseInt(document.getElementById(`h-srv-${id}`).value, 10);
+            const rentVal = parseInt(document.getElementById(`h-rent-${id}`).value, 10);
+            if (!isNaN(maxVal) && maxVal >= 4) hall.maxGuests = maxVal;
+            if (!isNaN(srvVal) && srvVal >= 0) hall.servicePercent = srvVal;
+            if (!isNaN(rentVal) && rentVal >= 0) hall.rentPrice = rentVal;
+            saveConfig();
+            renderAll();
+            toast(lang === 'uz' ? 'Zal saqlandi!' : 'Зал сохранён!');
+        }
+
+        function saveMenusAndBonus() {
+            menus.forEach(m => {
+                const v = parseInt(document.getElementById(`m-price-${m.id}`).value, 10);
+                if (!isNaN(v) && v > 0) m.price = v;
+            });
+            bonus.uz = document.getElementById('bonus-uz').value.trim() || bonus.uz;
+            bonus.ru = document.getElementById('bonus-ru').value.trim() || bonus.ru;
+            saveConfig();
+            renderAll();
+            toast(lang === 'uz' ? 'Menyu va bonus saqlandi!' : 'Меню и бонус сохранены!');
+        }
+
+        function uploadLogo(e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try { localStorage.setItem(CUSTOM_LOGO_STORAGE_KEY, ev.target.result); } catch (err) {}
+                toast(lang === 'uz' ? 'Logotip yuklandi!' : 'Логотип загружен!');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function resetLogo() { localStorage.removeItem(CUSTOM_LOGO_STORAGE_KEY); toast(lang === 'uz' ? 'Logotip tiklandi!' : 'Логотип сброшен!'); }
+
+        function renderOverviewAdminGrid() {
+            const grid = document.getElementById('overview-admin-grid');
+            if (!grid) return;
+            grid.innerHTML = overviewSlides.map((src, idx) => `
+                <div class="relative h-14 rounded-xl overflow-hidden border border-amber-300/40 bg-black">
+                    <img src="${src}" class="w-full h-full object-cover">
+                    <button type="button" onclick="removeOverviewSlide(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center">×</button>
+                </div>
+            `).join('');
+        }
+
+        function uploadOverviewSlides(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const remaining = 6 - overviewSlides.length;
+            if (remaining <= 0) {
+                toast(lang === 'uz' ? 'Maksimal 6 ta rasm yuklash mumkin!' : 'Максимум 6 фото!');
+                return;
+            }
+            files.slice(0, remaining).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = ev => {
+                    if (overviewSlides.length < 6) {
+                        overviewSlides.push(ev.target.result);
+                        try { localStorage.setItem(CUSTOM_OVERVIEW_STORAGE_KEY, JSON.stringify(overviewSlides)); } catch (err) {}
+                        renderOverviewAdminGrid();
+                    }
+                };
+                reader.readAsDataURL(file);
+            });
+            toast(lang === 'uz' ? 'Obzor rasmlari slayd-shouga qo‘shildi!' : 'Фото обзора добавлены в слайд-шоу!');
+        }
+
+        function removeOverviewSlide(idx) {
+            overviewSlides.splice(idx, 1);
+            if (!overviewSlides.length) overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+            try { localStorage.setItem(CUSTOM_OVERVIEW_STORAGE_KEY, JSON.stringify(overviewSlides)); } catch (err) {}
+            renderOverviewAdminGrid();
+        }
+
+        function resetOverviewSlides() {
+            overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+            localStorage.removeItem(CUSTOM_OVERVIEW_STORAGE_KEY);
+            renderOverviewAdminGrid();
+            toast(lang === 'uz' ? 'Obzor slayd-shou tiklandi!' : 'Слайд-шоу обзора сброшено!');
+        }
+
+        function renderBookings() {
+            const box = document.getElementById('admin-bookings-list');
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem(BOOKINGS_STORAGE_KEY) || '[]'); } catch (e) {}
+            if (!list.length) {
+                box.innerHTML = `<p class="text-stone-400">${lang === 'uz' ? "Hozircha arizalar yo'q." : "Заявок пока нет."}</p>`;
+                return;
+            }
+            box.innerHTML = list.map((b, idx) => `
+                <div class="bg-[#080807]/85 border border-amber-300/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <p class="font-bold text-amber-200">#${list.length - idx} • ${b.name} <span class="text-amber-300 font-normal">(${b.phone})</span></p>
+                        <p class="text-xs text-stone-300/80 mt-1">${b.date} • ${b.eventType} • ${b.hall} • ${b.guests} ${lang === 'uz' ? 'kishi' : 'чел.'} • ${b.menu}</p>
+                        ${b.discountApplied ? `<p class="text-[11px] text-amber-300 mt-1"><i class="fa-solid fa-badge-check mr-1"></i>5% chegirma (${b.discountManager || 'Baxtiyorov Bahodir'})</p>` : ''}
+                        ${b.zalogAmount > 0 ? `<p class="text-[11px] text-amber-200 mt-1"><i class="fa-solid fa-hand-holding-dollar mr-1"></i>Zalog: <b>${formatMoney(b.zalogAmount)}</b> (${b.zalogManager || 'Baxtiyorov Bahodir'}) • Qoldiq: <b>${formatMoney(b.remainingTotal || 0)}</b></p>` : ''}
+                    </div>
+                    <span class="text-base font-bold text-amber-200 shrink-0">${formatMoney(b.total)}</span>
+                </div>
+            `).join('');
+        }
+
+        function clearBookings() {
+            localStorage.removeItem(BOOKINGS_STORAGE_KEY);
+            renderBookings();
+            toast(lang === 'uz' ? 'Arizalar tozalandi!' : 'Заявки очищены!');
+        }
+
+        function resetAllSettings() {
+            localStorage.removeItem(ADMIN_CONFIG_STORAGE_KEY);
+            localStorage.removeItem(CUSTOM_LOGO_STORAGE_KEY);
+            localStorage.removeItem(CUSTOM_OVERVIEW_STORAGE_KEY);
+            overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+            halls = JSON.parse(JSON.stringify(defaultHalls));
+            menus = JSON.parse(JSON.stringify(defaultMenus));
+            specialOffers = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_OFFERS));
+            managerCode = DEFAULT_MANAGER_CODE;
+            adminLoginPin = DEFAULT_ADMIN_PIN;
+            telegramBot = { token: DEFAULT_BOT_TOKEN, chatId: DEFAULT_CHAT_ID };
+            blockedDates = [];
+            renderAll();
+            toast(lang === 'uz' ? 'Barcha sozlamalar asl holatga qaytarildi!' : 'Все настройки сброшены!');
+        }
+
+        function toast(msg) {
+            const el = document.getElementById('toast');
+            el.innerText = msg;
+            el.classList.remove('hidden');
+            setTimeout(() => el.classList.add('hidden'), 3000);
+        }
+
+        window.onload = () => {
+            loadConfig();
+            renderAll();
+            checkAndSend10DayReminders(false);
+            setInterval(() => checkAndSend10DayReminders(false), 60 * 60 * 1000);
+        };
+    </script>
+</body>
+</html>
