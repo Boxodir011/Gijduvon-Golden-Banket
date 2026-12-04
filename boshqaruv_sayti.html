@@ -5,36 +5,81 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>G'ijduvon Golden Restaurant — Boshqaruv Paneli (Admin)</title>
     <link rel="manifest" id="pwa-manifest-link">
+    <link rel="icon" id="pwa-favicon-link" type="image/png">
+    <link rel="apple-touch-icon" id="pwa-apple-icon">
     <meta name="theme-color" content="#050505">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <script>
+        window.REAL_BRAND_LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <defs>
+                <radialGradient id="bgM" cx="35%" cy="25%" r="75%">
+                    <stop offset="0%" stop-color="#1f1e1b"/>
+                    <stop offset="55%" stop-color="#0d0c0a"/>
+                    <stop offset="100%" stop-color="#050505"/>
+                </radialGradient>
+                <linearGradient id="gM" x1="8%" y1="6%" x2="92%" y2="94%">
+                    <stop offset="0%" stop-color="#fff4c2"/>
+                    <stop offset="25%" stop-color="#f2c65a"/>
+                    <stop offset="50%" stop-color="#c98b1e"/>
+                    <stop offset="75%" stop-color="#fae292"/>
+                    <stop offset="100%" stop-color="#875206"/>
+                </linearGradient>
+                <linearGradient id="gR" x1="0%" y1="100%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#8d5606"/>
+                    <stop offset="48%" stop-color="#ffeaa1"/>
+                    <stop offset="100%" stop-color="#c98c1a"/>
+                </linearGradient>
+            </defs>
+            <rect width="512" height="512" fill="url(#bgM)"/>
+            <path d="M0 95 Q110 130 185 55 T380 30" stroke="#d9b45a" stroke-opacity="0.18" stroke-width="3" fill="none"/>
+            <path d="M310 512 Q370 400 470 365 T512 275" stroke="#e5c372" stroke-opacity="0.2" stroke-width="3.5" fill="none"/>
+            <circle cx="256" cy="256" r="224" fill="none" stroke="url(#gM)" stroke-width="15"/>
+            <circle cx="256" cy="256" r="196" fill="none" stroke="url(#gM)" stroke-width="9"/>
+            <g fill="url(#gM)">
+                <path d="M256 64 L268 88 L292 75 L284 102 L314 95 L298 118 L334 116 L306 134 L348 142 L306 152 L338 168 L292 166 L256 178 L220 166 L174 168 L206 152 L164 142 L206 134 L178 116 L214 118 L198 95 L228 102 L220 75 L244 88 Z"/>
+                <path d="M202 152 C224 148 240 155 256 166 C272 155 288 148 310 152 C288 162 272 169 256 176 C240 169 224 162 202 152 Z"/>
+            </g>
+            <circle cx="84" cy="256" r="10" fill="url(#gM)"/>
+            <circle cx="428" cy="256" r="10" fill="url(#gM)"/>
+            <text x="256" y="246" text-anchor="middle" fill="url(#gM)" font-family="Georgia, serif" font-size="54" font-weight="bold" letter-spacing="3">G'IJDUVON</text>
+            <text x="256" y="294" text-anchor="middle" fill="url(#gR)" font-family="Arial, sans-serif" font-size="24" font-weight="bold" letter-spacing="4.2">GOLDEN RESTAURANT</text>
+            <g fill="url(#gM)">
+                <path d="M256 442 L268 418 L292 431 L284 404 L314 411 L298 388 L334 390 L306 372 L348 364 L306 354 L338 338 L292 340 L256 328 L220 340 L174 338 L206 354 L164 364 L206 372 L178 390 L214 388 L198 411 L228 404 L220 431 L244 418 Z"/>
+                <path d="M202 354 C224 358 240 351 256 340 C272 351 288 358 310 354 C288 344 272 337 256 330 C240 337 224 344 202 354 Z"/>
+            </g>
+            <path d="M76 385 C168 485 372 478 474 324 C410 435 225 465 98 365 Z" fill="url(#gR)"/>
+        </svg>`;
         (function() {
-            const c = document.createElement('canvas');
-            c.width = 512; c.height = 512;
-            const ctx = c.getContext('2d');
-            ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, 512, 512);
-            ctx.strokeStyle = '#f5c852'; ctx.lineWidth = 18;
-            ctx.beginPath(); ctx.arc(256, 256, 224, 0, Math.PI * 2); ctx.stroke();
-            ctx.fillStyle = '#f5c852'; ctx.font = 'bold 54px Georgia, serif'; ctx.textAlign = 'center';
-            ctx.fillText("G'IJDUVON", 256, 248);
-            ctx.fillStyle = '#ffeaa1'; ctx.font = 'bold 24px Arial, sans-serif';
-            ctx.fillText('ADMIN PANEL', 256, 294);
-            const iconUrl = c.toDataURL('image/png');
-            const manifestObj = {
-                name: "G'ijduvon Golden Admin",
-                short_name: "Golden Admin",
-                start_url: location.origin + "/boshqaruv_sayti.html",
-                scope: location.origin + "/",
-                display: "standalone",
-                background_color: "#050505",
-                theme_color: "#050505",
-                icons: [
-                    { src: iconUrl, sizes: "192x192", type: "image/png", purpose: "any" },
-                    { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-                ]
+            const svgBlob = new Blob([window.REAL_BRAND_LOGO_SVG], { type: 'image/svg+xml' });
+            const svgUrl = URL.createObjectURL(svgBlob);
+            const img = new Image();
+            img.onload = function() {
+                const c = document.createElement('canvas');
+                c.width = 512; c.height = 512;
+                const ctx = c.getContext('2d');
+                ctx.drawImage(img, 0, 0, 512, 512);
+                const pngUrl = c.toDataURL('image/png');
+                const fav = document.getElementById('pwa-favicon-link');
+                const apple = document.getElementById('pwa-apple-icon');
+                if (fav) fav.href = pngUrl;
+                if (apple) apple.href = pngUrl;
+                const manifestObj = {
+                    name: "G'ijduvon Golden Admin",
+                    short_name: "Golden Admin",
+                    start_url: location.origin + "/boshqaruv_sayti.html",
+                    scope: location.origin + "/",
+                    display: "standalone",
+                    background_color: "#050505",
+                    theme_color: "#050505",
+                    icons: [
+                        { src: pngUrl, sizes: "192x192", type: "image/png", purpose: "any" },
+                        { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ]
+                };
+                const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                document.getElementById('pwa-manifest-link').href = URL.createObjectURL(mBlob);
             };
-            const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-            document.getElementById('pwa-manifest-link').href = URL.createObjectURL(blob);
+            img.src = svgUrl;
         })();
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
@@ -109,19 +154,42 @@
 
             <div class="glass-card-gold rounded-3xl p-6 sm:p-7 text-center space-y-5 shadow-2xl">
                 <div class="w-20 h-20 mx-auto rounded-full bg-[#050505] ring-2 ring-amber-300/85 shadow-[0_0_28px_rgba(244,198,83,0.4)] flex items-center justify-center overflow-hidden">
-                    <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <svg viewBox="0 0 512 512" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
                         <defs>
-                            <linearGradient id="lockGoldMetal" x1="8%" y1="6%" x2="92%" y2="94%">
+                            <radialGradient id="lckBgM" cx="35%" cy="25%" r="75%">
+                                <stop offset="0%" stop-color="#1f1e1b"/>
+                                <stop offset="55%" stop-color="#0d0c0a"/>
+                                <stop offset="100%" stop-color="#050505"/>
+                            </radialGradient>
+                            <linearGradient id="lckGoldM" x1="8%" y1="6%" x2="92%" y2="94%">
                                 <stop offset="0%" stop-color="#fff4c2"/>
-                                <stop offset="50%" stop-color="#d49722"/>
-                                <stop offset="100%" stop-color="#8d5606"/>
+                                <stop offset="25%" stop-color="#f2c65a"/>
+                                <stop offset="50%" stop-color="#c98b1e"/>
+                                <stop offset="75%" stop-color="#fae292"/>
+                                <stop offset="100%" stop-color="#875206"/>
+                            </linearGradient>
+                            <linearGradient id="lckGoldR" x1="0%" y1="100%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#8d5606"/>
+                                <stop offset="48%" stop-color="#ffeaa1"/>
+                                <stop offset="100%" stop-color="#c98c1a"/>
                             </linearGradient>
                         </defs>
-                        <circle cx="120" cy="120" r="118" fill="#050505"/>
-                        <circle cx="120" cy="120" r="106" fill="none" stroke="url(#lockGoldMetal)" stroke-width="7"/>
-                        <circle cx="120" cy="120" r="91" fill="none" stroke="url(#lockGoldMetal)" stroke-width="3.5"/>
-                        <text x="120" y="116" text-anchor="middle" fill="url(#lockGoldMetal)" font-family="Cinzel, Georgia, serif" font-size="25" font-weight="700" letter-spacing="1.5">G'IJDUVON</text>
-                        <text x="120" y="138" text-anchor="middle" fill="#ffeaa1" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" letter-spacing="2">GOLDEN RESTAURANT</text>
+                        <rect width="512" height="512" fill="url(#lckBgM)"/>
+                        <circle cx="256" cy="256" r="224" fill="none" stroke="url(#lckGoldM)" stroke-width="15"/>
+                        <circle cx="256" cy="256" r="196" fill="none" stroke="url(#lckGoldM)" stroke-width="9"/>
+                        <g fill="url(#lckGoldM)">
+                            <path d="M256 64 L268 88 L292 75 L284 102 L314 95 L298 118 L334 116 L306 134 L348 142 L306 152 L338 168 L292 166 L256 178 L220 166 L174 168 L206 152 L164 142 L206 134 L178 116 L214 118 L198 95 L228 102 L220 75 L244 88 Z"/>
+                            <path d="M202 152 C224 148 240 155 256 166 C272 155 288 148 310 152 C288 162 272 169 256 176 C240 169 224 162 202 152 Z"/>
+                        </g>
+                        <circle cx="84" cy="256" r="10" fill="url(#lckGoldM)"/>
+                        <circle cx="428" cy="256" r="10" fill="url(#lckGoldM)"/>
+                        <text x="256" y="246" text-anchor="middle" fill="url(#lckGoldM)" font-family="Cinzel, Georgia, serif" font-size="54" font-weight="bold" letter-spacing="3">G'IJDUVON</text>
+                        <text x="256" y="294" text-anchor="middle" fill="url(#lckGoldR)" font-family="Plus Jakarta Sans, sans-serif" font-size="24" font-weight="bold" letter-spacing="4.2">GOLDEN RESTAURANT</text>
+                        <g fill="url(#lckGoldM)">
+                            <path d="M256 442 L268 418 L292 431 L284 404 L314 411 L298 388 L334 390 L306 372 L348 364 L306 354 L338 338 L292 340 L256 328 L220 340 L174 338 L206 354 L164 364 L206 372 L178 390 L214 388 L198 411 L228 404 L220 431 L244 418 Z"/>
+                            <path d="M202 354 C224 358 240 351 256 340 C272 351 288 358 310 354 C288 344 272 337 256 330 C240 337 224 344 202 354 Z"/>
+                        </g>
+                        <path d="M76 385 C168 485 372 478 474 324 C410 435 225 465 98 365 Z" fill="url(#lckGoldR)"/>
                     </svg>
                 </div>
 
