@@ -109,6 +109,14 @@
             background: linear-gradient(90deg, transparent, rgba(245, 200, 82, 0.55), transparent);
         }
 
+        @keyframes hallFadeSlide {
+            from { opacity: 0.25; transform: scale(1.04); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .hall-slide-anim {
+            animation: hallFadeSlide 0.65s ease-out;
+        }
+
         input[type=range] { -webkit-appearance: none; background: transparent; }
         input[type=range]::-webkit-slider-thumb {
             -webkit-appearance: none;
@@ -272,6 +280,14 @@
                         <span>Yakuniy xizmat haqi tanlangan zal shartiga (15% yoki 20%) qarab hisoblanadi</span>
                     </div>
                 </div>
+
+                <!-- Maxsus menyularni ochish tugmasi -->
+                <div class="shrink-0">
+                    <button type="button" id="btn-unlock-secret-menus" onclick="openSecretMenusModal()" class="px-4 py-2.5 rounded-2xl bg-[#0b0a08] hover:bg-amber-400/15 text-amber-200 border border-amber-300/35 text-xs font-bold flex items-center gap-2 transition shadow-lg">
+                        <i id="secret-menus-lock-icon" class="fa-solid fa-lock text-amber-300"></i>
+                        <span id="secret-menus-btn-text">Maxsus menyular</span>
+                    </button>
+                </div>
             </div>
 
             <!-- Asosiy Menyu Sayti Banneri -->
@@ -347,6 +363,17 @@
                             <span id="label-remaining-sum" class="text-amber-100/85 font-semibold">Qoldiq to'lov summasi:</span>
                             <span id="sum-remaining-price" class="font-bold text-amber-100"></span>
                         </div>
+                    </div>
+
+                    <!-- Tanlangan menyu ichidagi taomlar ro'yxati (Mehmon uchun to'liq spiska) -->
+                    <div class="bg-[#080807]/85 border border-amber-300/25 rounded-2xl p-4 space-y-3">
+                        <div class="flex items-center justify-between">
+                            <h4 id="sum-items-heading" class="font-bold text-amber-200 text-xs uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-utensils text-amber-300"></i> <span>Menyu tarkibi va taomlar hisob-kitobi</span>
+                            </h4>
+                            <span id="sum-items-guests-badge" class="text-[11px] font-bold text-amber-300 bg-amber-400/15 px-2.5 py-0.5 rounded-full border border-amber-300/30">10 kishi</span>
+                        </div>
+                        <div id="sum-menu-items-list" class="space-y-3 text-xs max-h-72 overflow-y-auto pr-1"></div>
                     </div>
 
                     <!-- Maxsus Bonus va Takliflar -->
@@ -443,7 +470,7 @@
                     <div class="pt-4 border-t border-amber-300/25 space-y-4">
                         <div class="flex justify-between items-end">
                             <span id="label-total-sum" class="text-sm text-stone-300">Umumiy taxminiy summa:</span>
-                            <span id="final-total-price" class="text-2xl md:text-3xl font-bold text-amber-200">2 218 800 so'm</span>
+                            <span id="final-total-price" class="text-2xl md:text-3xl font-bold text-amber-200">2 873 275 so'm</span>
                         </div>
                         <button onclick="openFinalBanquetAuthModal()" class="w-full gold-gradient font-bold py-4 rounded-2xl text-base shadow-lg transition flex items-center justify-center gap-2">
                             <i class="fa-solid fa-shield-check"></i> <span id="btn-confirm-booking">Banketni Tasdiqlash</span>
@@ -471,14 +498,14 @@
                 <div class="h-8 w-[1px] bg-amber-300/30"></div>
                 <div>
                     <p id="bar-label-menu" class="text-[10px] text-amber-200/75 uppercase tracking-widest font-bold">Menyu</p>
-                    <p id="bar-menu" class="font-bold text-sm md:text-base text-amber-50 truncate">Новогодний меню (220 ming)</p>
+                    <p id="bar-menu" class="font-bold text-sm md:text-base text-amber-50 truncate">Новогодний меню (300 ming)</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-4">
                 <div class="text-right">
                     <p id="bar-label-total" class="text-[10px] text-amber-200/75 uppercase tracking-wider font-bold">Jami hisob:</p>
-                    <p id="bar-total" class="text-lg md:text-2xl font-bold text-amber-200">2 218 800 so'm</p>
+                    <p id="bar-total" class="text-lg md:text-2xl font-bold text-amber-200">2 873 275 so'm</p>
                 </div>
                 <button onclick="nextStep()" id="next-btn" class="gold-gradient font-bold px-5 py-3 rounded-xl text-sm md:text-base flex items-center gap-2 whitespace-nowrap transition">
                     <span id="btn-next-text">Keyingi</span> <i class="fa-solid fa-arrow-right"></i>
@@ -599,6 +626,31 @@
         </div>
     </div>
 
+    <!-- Modal: Maxsus menyularni parol bilan ochish -->
+    <div id="secret-menus-modal" onclick="closeSecretMenusModal()" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="glass-card-gold rounded-3xl max-w-md w-full p-7 text-center space-y-5 shadow-2xl">
+            <div class="w-16 h-16 mx-auto rounded-2xl gold-gradient flex items-center justify-center text-2xl shadow-lg">
+                <i class="fa-solid fa-key"></i>
+            </div>
+            <div>
+                <span id="sm-badge" class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Maxsus Menyular</span>
+                <h3 id="sm-title" class="text-2xl font-bold gold-text mt-1">Maxsus Menyular</h3>
+                <p id="sm-desc" class="text-xs text-stone-300 mt-1.5 leading-relaxed">Ushbu maxsus menyularni ochish uchun menejer parolini kiriting:</p>
+            </div>
+            <div class="space-y-3">
+                <input type="password" id="secret-menus-pin-input" onkeydown="if(event.key==='Enter') submitSecretMenusPin()" placeholder="Parolni kiriting..." class="w-full bg-[#080807]/95 border border-amber-300/40 rounded-2xl px-4 py-3.5 text-center text-base font-bold tracking-widest text-amber-50 focus:outline-none focus:border-amber-200">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" onclick="closeSecretMenusModal()" id="sm-cancel-btn" class="py-3 rounded-xl bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/30 font-bold text-xs">
+                        Bekor qilish
+                    </button>
+                    <button type="button" onclick="submitSecretMenusPin()" id="sm-submit-btn" class="py-3 rounded-xl gold-gradient font-bold text-xs transition">
+                        Ochish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Modal: Banketni Tasdiqlash -->
     <div id="final-banquet-auth-modal" onclick="closeFinalBanquetAuthModal()" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="glass-card-gold rounded-3xl max-w-md w-full p-7 text-center space-y-5 shadow-2xl">
@@ -632,6 +684,36 @@
         const REMINDERS_LOG_STORAGE_KEY = 'gijduvon_golden_reminders_sent_v1';
         const CUSTOM_LOGO_STORAGE_KEY = 'gijduvon_golden_custom_logo';
         const CUSTOM_OVERVIEW_STORAGE_KEY = 'gijduvon_golden_overview_slides_v1';
+        const MEDIA_DB_NAME = 'GijduvonGoldenMediaDB';
+        const MEDIA_STORE_NAME = 'mediaStore';
+
+        function openMediaDB() {
+            return new Promise((resolve, reject) => {
+                if (!window.indexedDB) { reject(new Error('No IndexedDB')); return; }
+                const req = indexedDB.open(MEDIA_DB_NAME, 1);
+                req.onupgradeneeded = () => {
+                    const db = req.result;
+                    if (!db.objectStoreNames.contains(MEDIA_STORE_NAME)) {
+                        db.createObjectStore(MEDIA_STORE_NAME);
+                    }
+                };
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        async function loadMediaFromDB(key) {
+            try {
+                const db = await openMediaDB();
+                return new Promise((resolve) => {
+                    const tx = db.transaction(MEDIA_STORE_NAME, 'readonly');
+                    const req = tx.objectStore(MEDIA_STORE_NAME).get(key);
+                    req.onsuccess = () => resolve(req.result || null);
+                    req.onerror = () => resolve(null);
+                });
+            } catch (e) { return null; }
+        }
+
         const DEFAULT_OVERVIEW_SLIDES = [
             "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80",
             "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1000&q=80",
@@ -640,6 +722,8 @@
         let overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
         let currentOverviewIdx = 0;
         let overviewAutoTimer = null;
+        let hallSlideIndices = { asosiy: 0, kabinkalar: 0, vip: 0, banketniy: 0 };
+        let hallsAutoTimer = null;
 
         const BIRTHDAY_MANAGER_NAME = "Baxtiyorov Bahodir";
         const BIRTHDAY_DISCOUNT_RATE = 0.05;
@@ -694,6 +778,18 @@
                 menusTitle: "Menyu Paketini Tanlang",
                 menusSubtitle: "Salat, shashlik, somsa va sho'rva miqdorlari tanlangan mehmonlar soniga qarab avtomatik ko'payadi",
                 menusNote: "Yakuniy xizmat haqi tanlangan zal shartiga (15% yoki 20%) qarab hisoblanadi",
+                secretMenusLockedBtn: "Maxsus menyular",
+                secretMenusUnlockedBtn: "Maxsus menyular ochiq ✓ (Yopish)",
+                smBadge: "Maxsus Menyular",
+                smTitle: "Maxsus Menyular",
+                smDesc: "Ushbu maxsus menyularni ochish uchun menejer parolini kiriting:",
+                smPlaceholder: "Parolni kiriting...",
+                smCancel: "Bekor qilish",
+                smSubmit: "Ochish",
+                smInvalidPin: "Parol noto'g'ri!",
+                smUnlockedToast: "Maxsus menyular ochildi!",
+                smLockedToast: "Maxsus menyular yopildi.",
+                sumItemsHeading: "Menyu tarkibi va taomlar hisob-kitobi",
                 extMenuBadge: "Erkin Tanlov • Asosiy Menyu",
                 extMenuTitle: "Menyuni O'zingiz Tuzmoqchimisiz?",
                 extMenuDesc: "Restoranimizning to'liq asosiy menyu saytini ochib, barcha taomlarni o'zingiz ko'rishingiz va tanlashingiz mumkin",
@@ -818,6 +914,18 @@
                 menusTitle: "Выберите Пакет Меню",
                 menusSubtitle: "Количество салатов, шашлыка, самсы и супов автоматически подстраивается под число гостей",
                 menusNote: "Итоговый процент обслуживания рассчитывается по правилам выбранного зала (15% или 20%)",
+                secretMenusLockedBtn: "Специальные меню",
+                secretMenusUnlockedBtn: "Специальные меню открыты ✓ (Скрыть)",
+                smBadge: "Специальные Меню",
+                smTitle: "Специальные Меню",
+                smDesc: "Введите пароль менеджера, чтобы открыть специальные меню:",
+                smPlaceholder: "Введите пароль...",
+                smCancel: "Отмена",
+                smSubmit: "Открыть",
+                smInvalidPin: "Неверный пароль!",
+                smUnlockedToast: "Специальные меню открыты!",
+                smLockedToast: "Специальные меню скрыты.",
+                sumItemsHeading: "Состав меню и расчёт по каждому блюду",
                 extMenuBadge: "Свободный Выбор • Основное Меню",
                 extMenuTitle: "Хотите Составить Меню Сами?",
                 extMenuDesc: "Откройте полный сайт основного меню нашего ресторана, чтобы просмотреть и выбрать блюда самостоятельно",
@@ -918,6 +1026,7 @@
                 maxGuests: 150,
                 servicePercent: 15,
                 rentPrice: 0,
+                defaultImage: 'https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=900&q=80',
                 conditions: { uz: 'Asosiy zal • Xizmat haqi 15%', ru: 'Основной зал • Обслуживание 15%' },
                 shortDesc: { uz: 'Katta tantanalar, to‘ylar va yubileylar uchun 100–150 kishilik keng va yorug‘ asosiy zal.', ru: 'Просторный основной зал на 100–150 гостей для свадеб, юбилеев и больших торжеств.' },
                 photos: [],
@@ -931,6 +1040,7 @@
                 maxGuests: 10,
                 servicePercent: 20,
                 rentPrice: 0,
+                defaultImage: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
                 conditions: { uz: 'Shinam kabinkalar • Xizmat haqi 20%', ru: 'Уютные кабинки • Обслуживание 20%' },
                 shortDesc: { uz: 'Yaqin do‘stlar va oilaviy davralar uchun 8–10 kishilik qulay va shinam kabinkalar.', ru: 'Уютные кабинки на 8–10 человек для тёплых семейных и дружеских встреч.' },
                 photos: [],
@@ -944,6 +1054,7 @@
                 maxGuests: 16,
                 servicePercent: 20,
                 rentPrice: 0,
+                defaultImage: 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=900&q=80',
                 conditions: { uz: 'VIP Kabina • Xizmat haqi 20%', ru: 'VIP-кабина • Обслуживание 20%' },
                 shortDesc: { uz: 'Alohida qulaylik va yuqori darajadagi xizmatga ega 10–16 kishilik maxsus VIP kabinka.', ru: 'Эксклюзивная VIP-кабинка на 10–16 гостей с повышенным комфортом.' },
                 photos: [],
@@ -957,6 +1068,7 @@
                 maxGuests: 100,
                 servicePercent: 20,
                 rentPrice: 0,
+                defaultImage: 'https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=900&q=80',
                 conditions: { uz: 'Tanspol + Didjey • Xizmat haqi 20%', ru: 'Танцпол + Диджей • Обслуживание 20%' },
                 shortDesc: { uz: 'Maxsus tanspol va DJ pulti bilan jihozlangan 80–100 kishilik zamonaviy banket zali.', ru: 'Современный банкетный зал на 80–100 гостей со специальным танцполом и диджеем.' },
                 photos: [],
@@ -968,10 +1080,11 @@
         const menusData = [
             {
                 id: 'golden_220',
+                secret: true,
                 name: { uz: 'Новогодний меню (220 ming)', ru: 'Новогодний меню (220 тыс.)' },
                 price: 221880,
                 subtotalPer10: 1849000,
-                badge: { uz: 'Hamyonbop', ru: 'Выгодный' },
+                badge: { uz: 'Maxsus • 220 ming', ru: 'Спец. • 220 тыс.' },
                 items: {
                     uz: [
                         '3 xil salat: Golden (2), Korolevskiy (2), Olivye (2)',
@@ -1019,10 +1132,11 @@
             },
             {
                 id: 'golden_250',
+                secret: true,
                 name: { uz: 'Новогодний меню (250 ming)', ru: 'Новогодний меню (250 тыс.)' },
                 price: 245160,
                 subtotalPer10: 2043000,
-                badge: { uz: 'Ommabop', ru: 'Популярный' },
+                badge: { uz: 'Maxsus • 250 ming', ru: 'Спец. • 250 тыс.' },
                 items: {
                     uz: [
                         '3 xil salat: Apetitniy baqlajon (2), Olivye (2), Sezar tovuqli (2)',
@@ -1287,62 +1401,75 @@
             currentTab: 'halls',
             guests: 10,
             selectedHall: 'asosiy',
-            selectedMenu: 'golden_220',
+            selectedMenu: 'golden_300',
+            secretMenusUnlocked: false,
             birthdayDiscountApplied: false,
             zalogAmount: 0,
             zalogConfirmed: false
         };
 
-        function loadAdminConfig() {
+        async function loadAdminConfig() {
             try {
                 const raw = localStorage.getItem(ADMIN_CONFIG_STORAGE_KEY);
-                if (!raw) return;
-                const parsed = JSON.parse(raw);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
 
-                if (typeof parsed.managerCode === 'string' && parsed.managerCode.trim()) managerDiscountCode = parsed.managerCode.trim();
-                if (parsed.telegramBot) {
-                    telegramBotConfig = {
-                        token: (parsed.telegramBot.token || '9180590014:AAGiLXf4ZzGJy21dBCSFV1KkY44TNrIkO8A').trim(),
-                        chatId: (parsed.telegramBot.chatId || '-1003534045201').trim()
-                    };
-                }
-                if (Array.isArray(parsed.blockedDates)) blockedDates = parsed.blockedDates;
+                    if (typeof parsed.managerCode === 'string' && parsed.managerCode.trim()) managerDiscountCode = parsed.managerCode.trim();
+                    if (parsed.telegramBot) {
+                        telegramBotConfig = {
+                            token: (parsed.telegramBot.token || '9180590014:AAGiLXf4ZzGJy21dBCSFV1KkY44TNrIkO8A').trim(),
+                            chatId: (parsed.telegramBot.chatId || '-1003534045201').trim()
+                        };
+                    }
+                    if (Array.isArray(parsed.blockedDates)) blockedDates = parsed.blockedDates;
 
-                if (Array.isArray(parsed.halls)) {
-                    parsed.halls.forEach(savedHall => {
-                        const target = hallsData.find(h => h.id === savedHall.id);
-                        if (target) {
-                            if (typeof savedHall.minGuests === 'number') target.minGuests = savedHall.minGuests;
-                            if (typeof savedHall.maxGuests === 'number') target.maxGuests = savedHall.maxGuests;
-                            if (typeof savedHall.servicePercent === 'number') target.servicePercent = savedHall.servicePercent;
-                            if (typeof savedHall.rentPrice === 'number') target.rentPrice = savedHall.rentPrice;
-                            if (Array.isArray(savedHall.photos)) target.photos = savedHall.photos.slice(0, 4);
-                            if (Array.isArray(savedHall.videos)) target.videos = savedHall.videos.slice(0, 4);
-                            target.capacity = { uz: `${target.minGuests} - ${target.maxGuests} kishilik`, ru: `${target.minGuests} - ${target.maxGuests} гостей` };
-                        }
-                    });
-                }
-
-                if (Array.isArray(parsed.menus)) {
-                    parsed.menus.forEach(savedMenu => {
-                        const target = menusData.find(m => m.id === savedMenu.id);
-                        if (target && typeof savedMenu.price === 'number' && savedMenu.price > 0) {
-                            const ratio = savedMenu.price / target.price;
-                            target.price = savedMenu.price;
-                            target.subtotalPer10 = Math.round(target.subtotalPer10 * ratio);
-                            if (Array.isArray(target.detailedPer10)) {
-                                target.detailedPer10.forEach(grp => grp.list.forEach(item => { item.price = Math.round(item.price * ratio); }));
+                    if (Array.isArray(parsed.halls)) {
+                        parsed.halls.forEach(savedHall => {
+                            const target = hallsData.find(h => h.id === savedHall.id);
+                            if (target) {
+                                if (typeof savedHall.minGuests === 'number') target.minGuests = savedHall.minGuests;
+                                if (typeof savedHall.maxGuests === 'number') target.maxGuests = savedHall.maxGuests;
+                                if (typeof savedHall.servicePercent === 'number') target.servicePercent = savedHall.servicePercent;
+                                if (typeof savedHall.rentPrice === 'number') target.rentPrice = savedHall.rentPrice;
+                                if (Array.isArray(savedHall.photos) && savedHall.photos.length) target.photos = savedHall.photos.slice(0, 4);
+                                if (Array.isArray(savedHall.videos) && savedHall.videos.length) target.videos = savedHall.videos.slice(0, 4);
+                                target.capacity = { uz: `${target.minGuests} - ${target.maxGuests} kishilik`, ru: `${target.minGuests} - ${target.maxGuests} гостей` };
                             }
-                        }
-                    });
-                }
+                        });
+                    }
 
-                if (parsed.bonus) {
-                    if (parsed.bonus.uz) i18n.uz.bonusDesc = parsed.bonus.uz;
-                    if (parsed.bonus.ru) i18n.ru.bonusDesc = parsed.bonus.ru;
+                    if (Array.isArray(parsed.menus)) {
+                        parsed.menus.forEach(savedMenu => {
+                            const target = menusData.find(m => m.id === savedMenu.id);
+                            if (target && typeof savedMenu.price === 'number' && savedMenu.price > 0) {
+                                const ratio = savedMenu.price / target.price;
+                                target.price = savedMenu.price;
+                                target.subtotalPer10 = Math.round(target.subtotalPer10 * ratio);
+                                if (Array.isArray(target.detailedPer10)) {
+                                    target.detailedPer10.forEach(grp => grp.list.forEach(item => { item.price = Math.round(item.price * ratio); }));
+                                }
+                            }
+                        });
+                    }
+
+                    if (parsed.bonus) {
+                        if (parsed.bonus.uz) i18n.uz.bonusDesc = parsed.bonus.uz;
+                        if (parsed.bonus.ru) i18n.ru.bonusDesc = parsed.bonus.ru;
+                    }
+                    if (Array.isArray(parsed.specialOffers)) specialOffers = parsed.specialOffers;
                 }
-                if (Array.isArray(parsed.specialOffers)) specialOffers = parsed.specialOffers;
             } catch (e) {}
+
+            // Katta hajmli foto va videolarni IndexedDB dan o'qiymiz
+            const dbHallsMedia = await loadMediaFromDB('halls_media');
+            if (dbHallsMedia && typeof dbHallsMedia === 'object') {
+                hallsData.forEach(target => {
+                    if (dbHallsMedia[target.id]) {
+                        if (Array.isArray(dbHallsMedia[target.id].photos)) target.photos = dbHallsMedia[target.id].photos.slice(0, 4);
+                        if (Array.isArray(dbHallsMedia[target.id].videos)) target.videos = dbHallsMedia[target.id].videos.slice(0, 4);
+                    }
+                });
+            }
         }
 
         function saveBookingRecord(record) {
@@ -1522,6 +1649,14 @@
             document.getElementById('menus-title').innerText = t('menusTitle');
             document.getElementById('menus-subtitle').innerText = t('menusSubtitle');
             document.getElementById('menus-note').innerHTML = `<i class="fa-solid fa-circle-info text-amber-300"></i><span>${t('menusNote')}</span>`;
+            syncSecretMenusButtonUI();
+            document.getElementById('sm-badge').innerText = t('smBadge');
+            document.getElementById('sm-title').innerText = t('smTitle');
+            document.getElementById('sm-desc').innerText = t('smDesc');
+            document.getElementById('secret-menus-pin-input').placeholder = t('smPlaceholder');
+            document.getElementById('sm-cancel-btn').innerText = t('smCancel');
+            document.getElementById('sm-submit-btn').innerText = t('smSubmit');
+            document.getElementById('sum-items-heading').querySelector('span').innerText = t('sumItemsHeading');
             document.getElementById('ext-menu-badge').innerText = t('extMenuBadge');
             document.getElementById('ext-menu-title').innerText = t('extMenuTitle');
             document.getElementById('ext-menu-desc').innerText = t('extMenuDesc');
@@ -1593,19 +1728,25 @@
             document.getElementById('logo-modal-close-text').innerText = t('logoModalClose');
         }
 
-        function syncCustomLogoUI() {
-            try {
-                const savedLogo = localStorage.getItem(CUSTOM_LOGO_STORAGE_KEY);
-                if (savedLogo) {
-                    const headerBtn = document.querySelector('header button[onclick="openLogoModal()"]');
-                    const modalBox = document.getElementById('logo-modal-box');
-                    if (headerBtn) headerBtn.innerHTML = `<img src="${savedLogo}" class="w-full h-full object-cover rounded-full">`;
-                    if (modalBox) modalBox.innerHTML = `<img src="${savedLogo}" class="w-full h-full object-cover rounded-full">`;
-                }
-            } catch (e) {}
+        async function syncCustomLogoUI() {
+            let savedLogo = await loadMediaFromDB('custom_logo');
+            if (!savedLogo) {
+                try { savedLogo = localStorage.getItem(CUSTOM_LOGO_STORAGE_KEY); } catch (e) {}
+            }
+            if (savedLogo) {
+                const headerBtn = document.querySelector('header button[onclick="openLogoModal()"]');
+                const modalBox = document.getElementById('logo-modal-box');
+                if (headerBtn) headerBtn.innerHTML = `<img src="${savedLogo}" class="w-full h-full object-cover rounded-full">`;
+                if (modalBox) modalBox.innerHTML = `<img src="${savedLogo}" class="w-full h-full object-cover rounded-full">`;
+            }
         }
 
-        function loadOverviewSlides() {
+        async function loadOverviewSlides() {
+            const dbSlides = await loadMediaFromDB('overview_slides');
+            if (Array.isArray(dbSlides) && dbSlides.length > 0) {
+                overviewSlides = dbSlides;
+                return;
+            }
             try {
                 const raw = localStorage.getItem(CUSTOM_OVERVIEW_STORAGE_KEY);
                 if (raw) {
@@ -1670,23 +1811,96 @@
             overviewAutoTimer = setInterval(nextOverviewSlide, 4000);
         }
 
+        function getHallMediaItems(hall) {
+            const items = [];
+            if (Array.isArray(hall.photos)) {
+                hall.photos.forEach(src => items.push({ type: 'image', src }));
+            }
+            if (Array.isArray(hall.videos)) {
+                hall.videos.forEach(src => items.push({ type: 'video', src }));
+            }
+            if (items.length === 0) {
+                items.push({ type: 'image', src: hall.defaultImage || DEFAULT_OVERVIEW_SLIDES[0], isDefault: true });
+            }
+            return items;
+        }
+
+        function stepHallSlide(hallId, delta) {
+            const hall = hallsData.find(h => h.id === hallId);
+            if (!hall) return;
+            const items = getHallMediaItems(hall);
+            const curr = hallSlideIndices[hallId] || 0;
+            hallSlideIndices[hallId] = (curr + delta + items.length) % items.length;
+            updateSingleHallSliderDOM(hallId);
+        }
+
+        function setHallSlide(hallId, idx) {
+            hallSlideIndices[hallId] = idx;
+            updateSingleHallSliderDOM(hallId);
+        }
+
+        function updateSingleHallSliderDOM(hallId) {
+            const hall = hallsData.find(h => h.id === hallId);
+            const stage = document.getElementById(`hall-media-stage-${hallId}`);
+            if (!hall || !stage) return;
+            const items = getHallMediaItems(hall);
+            let idx = hallSlideIndices[hallId] || 0;
+            if (idx >= items.length) {
+                idx = 0;
+                hallSlideIndices[hallId] = 0;
+            }
+            const active = items[idx];
+
+            stage.innerHTML = active.type === 'video'
+                ? `<video src="${active.src}" autoplay muted loop playsinline class="w-full h-full object-cover hall-slide-anim"></video>`
+                : `<img src="${active.src}" alt="${hall.name[state.lang]}" class="w-full h-full object-cover hall-slide-anim">`;
+
+            const counterEl = document.getElementById(`hall-slide-counter-${hallId}`);
+            if (counterEl) {
+                const icon = active.type === 'video' ? '<i class="fa-solid fa-video mr-1 text-amber-300"></i>' : '<i class="fa-solid fa-image mr-1 text-amber-300"></i>';
+                counterEl.innerHTML = `${icon}${idx + 1} / ${items.length}`;
+            }
+
+            const dotsWrap = document.getElementById(`hall-slide-dots-${hallId}`);
+            if (dotsWrap) {
+                dotsWrap.innerHTML = items.map((_, i) => `
+                    <button type="button" onclick="event.stopPropagation(); setHallSlide('${hallId}', ${i})" class="h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-amber-300' : 'w-1.5 bg-white/45'}"></button>
+                `).join('');
+            }
+        }
+
+        function startHallsAutoplay() {
+            if (hallsAutoTimer) clearInterval(hallsAutoTimer);
+            hallsAutoTimer = setInterval(() => {
+                hallsData.forEach(hall => {
+                    const items = getHallMediaItems(hall);
+                    if (items.length > 1) {
+                        const curr = hallSlideIndices[hall.id] || 0;
+                        hallSlideIndices[hall.id] = (curr + 1) % items.length;
+                        updateSingleHallSliderDOM(hall.id);
+                    }
+                });
+            }, 3500);
+        }
+
         function openLogoModal() { document.getElementById('logo-modal').classList.remove('hidden'); document.getElementById('logo-modal').classList.add('flex'); }
         function closeLogoModal() { document.getElementById('logo-modal').classList.add('hidden'); document.getElementById('logo-modal').classList.remove('flex'); }
         function openOverviewModal() { renderOverviewSlideshow(); document.getElementById('overview-modal').classList.remove('hidden'); document.getElementById('overview-modal').classList.add('flex'); }
         function closeOverviewModal() { document.getElementById('overview-modal').classList.add('hidden'); document.getElementById('overview-modal').classList.remove('flex'); }
 
-        window.onload = () => {
-            loadAdminConfig();
-            loadOverviewSlides();
+        window.onload = async () => {
+            await loadAdminConfig();
+            await loadOverviewSlides();
             const today = new Date();
             today.setDate(today.getDate() + 7);
             document.getElementById('event-date').value = today.toISOString().split('T')[0];
 
             applyTranslations();
-            syncCustomLogoUI();
+            await syncCustomLogoUI();
             renderOverviewSlideshow();
             startOverviewAutoplay();
             renderHalls();
+            startHallsAutoplay();
             renderMenus();
             calculateTotal();
             runAuto10DayTelegramReminders();
@@ -1747,39 +1961,80 @@
                 const isOutOfRange = state.guests < hall.minGuests || state.guests > hall.maxGuests;
                 const photoCount = Array.isArray(hall.photos) ? hall.photos.length : 0;
                 const videoCount = Array.isArray(hall.videos) ? hall.videos.length : 0;
+                const mediaItems = getHallMediaItems(hall);
+                let idx = hallSlideIndices[hall.id] || 0;
+                if (idx >= mediaItems.length) {
+                    idx = 0;
+                    hallSlideIndices[hall.id] = 0;
+                }
+                const activeMedia = mediaItems[idx];
 
                 return `
-                <div onclick="selectHall('${hall.id}')" class="${isSelected ? 'glass-card-gold' : 'glass-card'} p-6 cursor-pointer flex flex-col justify-between ${isSelected ? 'ring-2 ring-amber-300 scale-[1.01]' : ''}">
-                    <div class="space-y-3.5">
-                        <div class="flex items-start justify-between gap-3">
-                            <div>
-                                <span class="inline-flex items-center gap-1.5 bg-amber-400/15 text-amber-200 text-xs font-bold px-3.5 py-1 rounded-full border border-amber-300/40">
+                <div onclick="selectHall('${hall.id}')" class="${isSelected ? 'glass-card-gold' : 'glass-card'} overflow-hidden cursor-pointer flex flex-col justify-between ${isSelected ? 'ring-2 ring-amber-300 scale-[1.01]' : ''}">
+                    <div>
+                        <!-- Zal tepasida avtomatik foto/video slayd-shou -->
+                        <div class="relative h-56 sm:h-64 w-full bg-[#060605] overflow-hidden group">
+                            <div id="hall-media-stage-${hall.id}" class="w-full h-full">
+                                ${activeMedia.type === 'video'
+                                    ? `<video src="${activeMedia.src}" autoplay muted loop playsinline class="w-full h-full object-cover"></video>`
+                                    : `<img src="${activeMedia.src}" alt="${hall.name[lang]}" class="w-full h-full object-cover">`
+                                }
+                            </div>
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#0b0a08] via-transparent to-black/45 pointer-events-none"></div>
+
+                            ${mediaItems.length > 1 ? `
+                            <button type="button" onclick="event.stopPropagation(); stepHallSlide('${hall.id}', -1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/75 hover:bg-amber-300 text-amber-200 hover:text-black border border-amber-300/45 flex items-center justify-center transition">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" onclick="event.stopPropagation(); stepHallSlide('${hall.id}', 1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/75 hover:bg-amber-300 text-amber-200 hover:text-black border border-amber-300/45 flex items-center justify-center transition">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                            ` : ''}
+
+                            <div class="absolute top-3 left-3 flex items-center gap-2">
+                                <span class="inline-flex items-center gap-1.5 bg-black/80 backdrop-blur-md text-amber-200 text-xs font-bold px-3.5 py-1 rounded-full border border-amber-300/45">
                                     <i class="fa-solid fa-crown text-[10px] text-amber-300"></i> ${hall.capacity[lang]}
                                 </span>
-                                <h3 class="text-2xl font-bold text-amber-50 mt-2.5">${hall.name[lang]}</h3>
                             </div>
-                            ${isSelected ? `<div class="w-9 h-9 rounded-full gold-gradient flex items-center justify-center font-bold shadow-lg shrink-0"><i class="fa-solid fa-check"></i></div>` : ''}
+
+                            ${isSelected ? `<div class="absolute top-3 right-3 w-9 h-9 rounded-full gold-gradient flex items-center justify-center font-bold shadow-lg"><i class="fa-solid fa-check"></i></div>` : ''}
+
+                            <div class="absolute inset-x-3 bottom-2.5 flex items-center justify-between">
+                                <span id="hall-slide-counter-${hall.id}" class="text-[11px] font-bold text-amber-200 bg-black/80 px-2.5 py-0.5 rounded-full border border-amber-300/35">
+                                    <i class="fa-solid ${activeMedia.type === 'video' ? 'fa-video' : 'fa-image'} mr-1 text-amber-300"></i>${idx + 1} / ${mediaItems.length}
+                                </span>
+                                <div id="hall-slide-dots-${hall.id}" class="flex items-center gap-1.5">
+                                    ${mediaItems.map((_, i) => `
+                                        <button type="button" onclick="event.stopPropagation(); setHallSlide('${hall.id}', ${i})" class="h-1.5 rounded-full transition-all ${i === idx ? 'w-5 bg-amber-300' : 'w-1.5 bg-white/45'}"></button>
+                                    `).join('')}
+                                </div>
+                                <button type="button" onclick="event.stopPropagation(); openGalleryModal('${hall.id}')" title="Katta ekranda ko'rish" class="w-8 h-8 rounded-full bg-black/80 hover:bg-amber-300 text-amber-200 hover:text-black border border-amber-300/45 flex items-center justify-center text-xs transition">
+                                    <i class="fa-solid fa-expand"></i>
+                                </button>
+                            </div>
                         </div>
 
-                        <div class="royal-divider"></div>
+                        <div class="p-6 pb-2 space-y-3">
+                            <h3 class="text-2xl font-bold text-amber-50">${hall.name[lang]}</h3>
+                            <div class="royal-divider"></div>
+                            <p class="text-stone-300/80 text-sm leading-relaxed">${hall.shortDesc[lang]}</p>
 
-                        <p class="text-stone-300/80 text-sm leading-relaxed">${hall.shortDesc[lang]}</p>
+                            <div class="bg-[#080807]/85 border border-amber-300/25 rounded-2xl p-3.5 space-y-1.5 text-xs">
+                                <div class="flex justify-between">
+                                    <span class="text-stone-400">${t('hallConditionsLabel')}</span>
+                                    <span class="font-bold text-amber-200">${hall.conditions[lang]}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-stone-400">${t('hallServiceLabel')}</span>
+                                    <span class="font-bold text-amber-300">${hall.servicePercent}%</span>
+                                </div>
+                            </div>
 
-                        <div class="bg-[#080807]/85 border border-amber-300/25 rounded-2xl p-3.5 space-y-1.5 text-xs">
-                            <div class="flex justify-between">
-                                <span class="text-stone-400">${t('hallConditionsLabel')}</span>
-                                <span class="font-bold text-amber-200">${hall.conditions[lang]}</span>
-                            </div>
-                            <div class="flex justify-between">
-                                <span class="text-stone-400">${t('hallServiceLabel')}</span>
-                                <span class="font-bold text-amber-300">${hall.servicePercent}%</span>
-                            </div>
+                            ${isOutOfRange ? `<p class="text-amber-300/85 text-xs"><i class="fa-solid fa-circle-info mr-1"></i> ${state.guests} ${t('guestUnit')} ${t('tooSmallMsg')} (${hall.capacity[lang]})</p>` : ''}
                         </div>
-
-                        ${isOutOfRange ? `<p class="text-amber-300/85 text-xs"><i class="fa-solid fa-circle-info mr-1"></i> ${state.guests} ${t('guestUnit')} ${t('tooSmallMsg')} (${hall.capacity[lang]})</p>` : ''}
                     </div>
 
-                    <div class="pt-4 mt-4 border-t border-amber-300/20 flex items-center justify-between gap-2 flex-wrap">
+                    <div class="p-6 pt-3 mt-2 border-t border-amber-300/20 flex items-center justify-between gap-2 flex-wrap">
                         <span class="text-xs font-bold ${hall.rentPrice === 0 ? 'text-amber-300' : 'text-amber-200'}">
                             ${hall.rentPrice === 0 ? t('rentFree') : `${t('rentPaidPrefix')} ` + formatMoney(hall.rentPrice)}
                         </span>
@@ -1832,12 +2087,65 @@
             document.getElementById('gallery-modal-body').innerHTML = '';
         }
 
+        function syncSecretMenusButtonUI() {
+            const icon = document.getElementById('secret-menus-lock-icon');
+            const label = document.getElementById('secret-menus-btn-text');
+            if (!icon || !label) return;
+            if (state.secretMenusUnlocked) {
+                icon.className = 'fa-solid fa-lock-open text-emerald-300';
+                label.innerText = t('secretMenusUnlockedBtn');
+            } else {
+                icon.className = 'fa-solid fa-lock text-amber-300';
+                label.innerText = t('secretMenusLockedBtn');
+            }
+        }
+
+        function openSecretMenusModal() {
+            if (state.secretMenusUnlocked) {
+                state.secretMenusUnlocked = false;
+                if (state.selectedMenu === 'golden_220' || state.selectedMenu === 'golden_250') {
+                    state.selectedMenu = 'golden_300';
+                }
+                syncSecretMenusButtonUI();
+                renderMenus();
+                calculateTotal();
+                showToast(t('smLockedToast'));
+                return;
+            }
+            const input = document.getElementById('secret-menus-pin-input');
+            if (input) input.value = '';
+            const modal = document.getElementById('secret-menus-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => { if (input) input.focus(); }, 100);
+        }
+
+        function closeSecretMenusModal() {
+            const modal = document.getElementById('secret-menus-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitSecretMenusPin() {
+            const entered = (document.getElementById('secret-menus-pin-input').value || '').trim();
+            if (entered !== managerDiscountCode) {
+                showToast(t('smInvalidPin'));
+                return;
+            }
+            state.secretMenusUnlocked = true;
+            closeSecretMenusModal();
+            syncSecretMenusButtonUI();
+            renderMenus();
+            showToast(t('smUnlockedToast'));
+        }
+
         function renderMenus() {
             const container = document.getElementById('menus-container');
             const lang = state.lang;
             const multiplier = state.guests / 10;
+            const visibleMenus = menusData.filter(m => !m.secret || state.secretMenusUnlocked);
 
-            container.innerHTML = menusData.map(menu => {
+            container.innerHTML = visibleMenus.map(menu => {
                 const isSelected = state.selectedMenu === menu.id;
                 const scaledFood = Math.round(menu.subtotalPer10 * multiplier);
 
@@ -2076,60 +2384,113 @@
                 remRow.classList.add('hidden');
             }
 
+            // Tanlangan menyu ichidagi taomlarning to'liq ro'yxati va narxlari
+            const itemsListEl = document.getElementById('sum-menu-items-list');
+            const itemsBadgeEl = document.getElementById('sum-items-guests-badge');
+            if (itemsBadgeEl) itemsBadgeEl.innerText = `${state.guests} ${t('guestUnit')}`;
+            if (itemsListEl && Array.isArray(data.menu.detailedPer10)) {
+                const multiplier = state.guests / 10;
+                itemsListEl.innerHTML = data.menu.detailedPer10.map(grp => `
+                    <div class="space-y-1">
+                        <p class="text-[11px] font-bold text-amber-300 uppercase tracking-wider">${grp.group[lang]}</p>
+                        ${grp.list.map(item => {
+                            const scaledQty = getScaledItemQty(item, multiplier);
+                            const scaledPrice = Math.round((item.price / item.qty) * scaledQty);
+                            return `
+                            <div class="flex justify-between items-center text-stone-200 border-b border-amber-300/10 pb-1">
+                                <span>• ${item.name[lang]} <b class="text-amber-300">× ${scaledQty}</b></span>
+                                <span class="text-stone-400 font-medium">${formatMoney(scaledPrice)}</span>
+                            </div>`;
+                        }).join('')}
+                    </div>
+                `).join('');
+            }
+
             document.getElementById('final-total-price').innerText = formatMoney(data.grandTotal);
         }
 
         function buildProposalText() {
             const data = calculateTotal();
             const lang = state.lang;
+            const multiplier = state.guests / 10;
             const name = (document.getElementById('client-name').value || '').trim() || (lang === 'uz' ? 'Hurmatli mehmon' : 'Уважаемый гость');
             const date = document.getElementById('event-date').value;
+
+            const dishSections = Array.isArray(data.menu.detailedPer10)
+                ? data.menu.detailedPer10.map(grp => {
+                    const rows = grp.list.map(item => {
+                        const scaledQty = getScaledItemQty(item, multiplier);
+                        const scaledPrice = Math.round((item.price / item.qty) * scaledQty);
+                        return `  • ${item.name[lang]} × ${scaledQty} — ${formatMoney(scaledPrice)}`;
+                    }).join('\n');
+                    return `📌 ${grp.group[lang]}:\n${rows}`;
+                }).join('\n\n')
+                : '';
+
             return [
                 `👑 G'IJDUVON GOLDEN RESTAURANT`,
-                lang === 'uz' ? `📋 VIP Banket Kalkulyatsiyasi` : `📋 VIP Калькуляция Банкета`,
+                lang === 'uz' ? `📋 VIP Banket Taklifnomasi va To'liq Hisob-Kitob` : `📋 VIP Банкетное Предложение и Полный Расчёт`,
                 `━━━━━━━━━━━━━━━━━━━━━`,
                 `👤 ${name} | 📅 ${date}`,
-                `🏰 ${lang === 'uz' ? 'Zal' : 'Зал'}: ${data.hall.name[lang]} (${data.servicePercent}%)`,
+                `🏰 ${lang === 'uz' ? 'Zal' : 'Зал'}: ${data.hall.name[lang]} (${lang === 'uz' ? 'xizmat' : 'сервис'} ${data.servicePercent}%)`,
                 `👥 ${lang === 'uz' ? 'Mehmonlar' : 'Гости'}: ${state.guests} ${t('guestUnit')}`,
                 `🍽 ${lang === 'uz' ? 'Menyu' : 'Меню'}: ${data.menu.name[lang]}`,
+                `━━━━━━━━━━━━━━━━━━━━━`,
+                dishSections,
+                `━━━━━━━━━━━━━━━━━━━━━`,
+                `🍴 ${lang === 'uz' ? 'Taomlar qiymati' : 'Стоимость блюд'}: ${formatMoney(data.foodSubtotal)}`,
+                `🛎 ${lang === 'uz' ? 'Xizmat haqi' : 'Обслуживание'} (${data.servicePercent}%): ${formatMoney(data.serviceAmount)}`,
                 data.discountAmount > 0 ? `🎁 5% (${BIRTHDAY_MANAGER_NAME}): -${formatMoney(data.discountAmount)}` : null,
-                data.confirmedZalog > 0 ? `💵 Zalog (${BIRTHDAY_MANAGER_NAME}): ${formatMoney(data.confirmedZalog)}` : null,
-                data.confirmedZalog > 0 ? `📌 ${lang === 'uz' ? 'Qoldiq' : 'Остаток'}: ${formatMoney(data.remainingTotal)}` : null,
-                `💰 ${lang === 'uz' ? 'Jami summa' : 'Итого'}: ${formatMoney(data.grandTotal)}`,
+                data.confirmedZalog > 0 ? `💵 Zalog: -${formatMoney(data.confirmedZalog)}` : null,
+                data.confirmedZalog > 0 ? `📌 ${lang === 'uz' ? 'Qoldiq summa' : 'Остаток к оплате'}: ${formatMoney(data.remainingTotal)}` : null,
+                `💰 ${lang === 'uz' ? 'UMUMIY SUMMA' : 'ОБЩАЯ СУММА'}: ${formatMoney(data.grandTotal)}`,
+                `━━━━━━━━━━━━━━━━━━━━━`,
                 `📍 Yunusobod 13-mavze, 45 | 📞 +998 98 809 11 31`
             ].filter(Boolean).join('\n');
         }
 
         function shareProposalTelegram() {
             const text = encodeURIComponent(buildProposalText());
-            window.open(`https://t.me/share/url?url=${encodeURIComponent('https://gijduvon-golden-banket.vercel.app')}&text=${text}`, '_blank');
+            window.open(`https://t.me/share/url?url=%20&text=${text}`, '_blank');
         }
 
         function printProposalPDF() {
             const data = calculateTotal();
             const lang = state.lang;
+            const multiplier = state.guests / 10;
             const name = (document.getElementById('client-name').value || '').trim() || '-';
             const phone = (document.getElementById('client-phone').value || '').trim() || '-';
             const date = document.getElementById('event-date').value;
-            const w = window.open('', '_blank', 'width=800,height=900');
+
+            const itemsRowsHtml = Array.isArray(data.menu.detailedPer10)
+                ? data.menu.detailedPer10.map(grp => `
+                    <tr class="grp"><td colspan="3"><b>${grp.group[lang]}</b></td></tr>
+                    ${grp.list.map(item => {
+                        const scaledQty = getScaledItemQty(item, multiplier);
+                        const scaledPrice = Math.round((item.price / item.qty) * scaledQty);
+                        return `<tr><td>${item.name[lang]}</td><td>${scaledQty}</td><td>${formatMoney(scaledPrice)}</td></tr>`;
+                    }).join('')}
+                `).join('')
+                : '';
+
+            const w = window.open('', '_blank', 'width=820,height=920');
             if (!w) { window.print(); return; }
             w.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>G'ijduvon Golden — Banket Taklifnomasi</title>
-            <style>body{font-family:Arial,sans-serif;padding:28px;color:#111;line-height:1.5}h1{color:#9a6700;margin:0}table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border:1px solid #ddd;padding:10px;text-align:left}.tot{font-size:18px;font-weight:bold;background:#fff8e6}</style>
+            <style>body{font-family:Arial,sans-serif;padding:24px;color:#111;line-height:1.45;font-size:13px}h1{color:#9a6700;margin:0;font-size:22px}table{width:100%;border-collapse:collapse;margin-top:14px}td,th{border:1px solid #ddd;padding:7px 10px;text-align:left}.grp{background:#f7f2e4;color:#6e4900}.tot{font-size:16px;font-weight:bold;background:#fff8e6}</style>
             </head><body>
             <h1>G'IJDUVON GOLDEN RESTAURANT</h1>
             <p>Yunusobod 13-mavze, 45 • Tel: +998 98 809 11 31</p><hr>
             <p><b>${lang === 'uz' ? 'Mijoz' : 'Клиент'}:</b> ${name} (${phone}) | <b>${lang === 'uz' ? 'Sana' : 'Дата'}:</b> ${date}</p>
+            <p><b>${lang === 'uz' ? 'Zal' : 'Зал'}:</b> ${data.hall.name[lang]} (${data.servicePercent}%) | <b>${lang === 'uz' ? 'Mehmonlar' : 'Гости'}:</b> ${state.guests} ${t('guestUnit')} | <b>${lang === 'uz' ? 'Menyu' : 'Меню'}:</b> ${data.menu.name[lang]}</p>
             <table>
-                <tr><th>${lang === 'uz' ? 'Ko‘rsatkich' : 'Параметр'}</th><th>${lang === 'uz' ? 'Ma’lumot' : 'Значение'}</th></tr>
-                <tr><td>${lang === 'uz' ? 'Tanlangan Zal' : 'Выбранный Зал'}</td><td>${data.hall.name[lang]} (${data.servicePercent}%)</td></tr>
-                <tr><td>${lang === 'uz' ? 'Mehmonlar soni' : 'Количество гостей'}</td><td>${state.guests} ${t('guestUnit')}</td></tr>
-                <tr><td>${lang === 'uz' ? 'Menyu paketi' : 'Пакет меню'}</td><td>${data.menu.name[lang]}</td></tr>
-                <tr><td>${lang === 'uz' ? 'Taomlar qiymati' : 'Стоимость блюд'}</td><td>${formatMoney(data.foodSubtotal)}</td></tr>
-                <tr><td>${lang === 'uz' ? 'Xizmat haqi' : 'Обслуживание'} (${data.servicePercent}%)</td><td>${formatMoney(data.serviceAmount)}</td></tr>
-                ${data.discountAmount > 0 ? `<tr><td>5% (${BIRTHDAY_MANAGER_NAME})</td><td>-${formatMoney(data.discountAmount)}</td></tr>` : ''}
-                ${data.confirmedZalog > 0 ? `<tr><td>Zalog (${BIRTHDAY_MANAGER_NAME})</td><td>${formatMoney(data.confirmedZalog)}</td></tr>` : ''}
-                ${data.confirmedZalog > 0 ? `<tr><td>${lang === 'uz' ? 'Qoldiq summa' : 'Остаток'}</td><td>${formatMoney(data.remainingTotal)}</td></tr>` : ''}
-                <tr class="tot"><td>${lang === 'uz' ? 'UMUMIY SUMMA' : 'ОБЩАЯ СУММА'}</td><td>${formatMoney(data.grandTotal)}</td></tr>
+                <tr><th>${lang === 'uz' ? 'Taom / Ichimlik nomi' : 'Наименование блюда'}</th><th>${lang === 'uz' ? 'Miqdori' : 'Кол-во'}</th><th>${lang === 'uz' ? 'Summa' : 'Сумма'}</th></tr>
+                ${itemsRowsHtml}
+                <tr><td colspan="2"><b>${lang === 'uz' ? 'Taomlar qiymati' : 'Стоимость блюд'}</b></td><td><b>${formatMoney(data.foodSubtotal)}</b></td></tr>
+                <tr><td colspan="2">${lang === 'uz' ? 'Zal xizmat haqi' : 'Обслуживание зала'} (${data.servicePercent}%)</td><td>${formatMoney(data.serviceAmount)}</td></tr>
+                ${data.discountAmount > 0 ? `<tr><td colspan="2">5% (${BIRTHDAY_MANAGER_NAME})</td><td>-${formatMoney(data.discountAmount)}</td></tr>` : ''}
+                ${data.confirmedZalog > 0 ? `<tr><td colspan="2">Zalog (${BIRTHDAY_MANAGER_NAME})</td><td>-${formatMoney(data.confirmedZalog)}</td></tr>` : ''}
+                ${data.confirmedZalog > 0 ? `<tr><td colspan="2"><b>${lang === 'uz' ? 'Qoldiq summa' : 'Остаток к оплате'}</b></td><td><b>${formatMoney(data.remainingTotal)}</b></td></tr>` : ''}
+                <tr class="tot"><td colspan="2">${lang === 'uz' ? 'UMUMIY SUMMA' : 'ОБЩАЯ СУММА'}</td><td>${formatMoney(data.grandTotal)}</td></tr>
             </table>
             <script>window.onload=function(){window.print();}<\/script>
             </body></html>`);
@@ -2230,7 +2591,8 @@
                 currentTab: 'halls',
                 guests: 10,
                 selectedHall: 'asosiy',
-                selectedMenu: 'golden_220',
+                selectedMenu: 'golden_300',
+                secretMenusUnlocked: false,
                 birthdayDiscountApplied: false,
                 zalogAmount: 0,
                 zalogConfirmed: false
