@@ -59,10 +59,11 @@
                 const ctx = c.getContext('2d');
                 ctx.drawImage(img, 0, 0, 512, 512);
                 const pngUrl = c.toDataURL('image/png');
+                const activeIcon = localStorage.getItem('gijduvon_golden_custom_logo') || pngUrl;
                 const fav = document.getElementById('pwa-favicon-link');
                 const apple = document.getElementById('pwa-apple-icon');
-                if (fav) fav.href = pngUrl;
-                if (apple) apple.href = pngUrl;
+                if (fav) fav.href = activeIcon;
+                if (apple) apple.href = activeIcon;
                 const manifestObj = {
                     name: "G'ijduvon Golden Admin",
                     short_name: "Golden Admin",
@@ -72,8 +73,8 @@
                     background_color: "#050505",
                     theme_color: "#050505",
                     icons: [
-                        { src: pngUrl, sizes: "192x192", type: "image/png", purpose: "any" },
-                        { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                        { src: activeIcon, sizes: "192x192", type: "image/png", purpose: "any" },
+                        { src: activeIcon, sizes: "512x512", type: "image/png", purpose: "any maskable" }
                     ]
                 };
                 const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
@@ -291,21 +292,26 @@
             <div class="glass-card rounded-3xl p-5 space-y-3">
                 <div class="flex items-center justify-between gap-3">
                     <div>
-                        <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Slayd-Shou • 6 tagacha rasm</p>
-                        <h3 id="media-overview-title" class="text-xl font-bold text-amber-50 mt-0.5">Restoran Obzori Rasmlari</h3>
+                        <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Slayd-Shou • 6 ta rasm + 3 ta video</p>
+                        <h3 id="media-overview-title" class="text-xl font-bold text-amber-50 mt-0.5">Restoran Obzori (6 rasm + 3 video)</h3>
                         <p id="media-overview-desc" class="text-xs text-stone-300/75 mt-0.5">Mehmon saytida avtomatik slayd-shou bo'lib aylanadi</p>
                     </div>
                     <div class="flex flex-col gap-1.5 shrink-0">
                         <button onclick="document.getElementById('overview-input').click()" class="px-3.5 py-2 rounded-xl gold-gradient text-xs font-bold flex items-center gap-1.5">
-                            <i class="fa-solid fa-upload"></i> <span id="btn-overview-up">+ Rasm qo'shish</span>
+                            <i class="fa-solid fa-image"></i> <span id="btn-overview-up">+ Rasm (6)</span>
+                        </button>
+                        <button onclick="document.getElementById('overview-video-input').click()" class="px-3.5 py-2 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/40 text-xs font-bold flex items-center gap-1.5">
+                            <i class="fa-solid fa-video"></i> <span id="btn-overview-vid-up">+ Video (3)</span>
                         </button>
                         <button onclick="resetOverviewSlides()" class="px-3.5 py-1.5 rounded-xl bg-white/10 text-amber-200 text-xs font-semibold hover:bg-white/15">
                             <span id="btn-overview-rst">Tiklash</span>
                         </button>
                         <input type="file" id="overview-input" accept="image/*" multiple class="hidden" onchange="uploadOverviewSlides(event)">
+                        <input type="file" id="overview-video-input" accept="video/*" multiple class="hidden" onchange="uploadOverviewVideos(event)">
                     </div>
                 </div>
                 <div id="overview-admin-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-1"></div>
+                <div id="overview-videos-admin-grid" class="grid grid-cols-3 gap-2 pt-1"></div>
             </div>
         </div>
 
@@ -423,7 +429,7 @@
 
         <!-- Zallar Sozlamalari -->
         <div class="glass-card rounded-3xl p-6 space-y-4">
-            <h3 id="halls-heading" class="text-2xl font-bold gold-text">4 ta Banket Zalini Sozlash (4 ta rasm + 4 ta video)</h3>
+            <h3 id="halls-heading" class="text-2xl font-bold gold-text">4 ta Banket Zalini Sozlash (5 ta rasm + 5 ta video)</h3>
             <div id="admin-halls-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
             <input type="file" id="hall-photos-input" accept="image/*" multiple class="hidden" onchange="uploadHallPhotos(event)">
             <input type="file" id="hall-videos-input" accept="video/*" multiple class="hidden" onchange="uploadHallVideos(event)">
@@ -569,6 +575,7 @@
             "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
         ];
         let overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+        let overviewVideos = [];
         const DEFAULT_MANAGER_CODE = '0111';
         const DEFAULT_ADMIN_PIN = '0111';
         const DEFAULT_BOT_TOKEN = '9180590014:AAGiLXf4ZzGJy21dBCSFV1KkY44TNrIkO8A';
@@ -667,8 +674,8 @@
                                 if (typeof sh.maxGuests === 'number') t.maxGuests = sh.maxGuests;
                                 if (typeof sh.servicePercent === 'number') t.servicePercent = sh.servicePercent;
                                 if (typeof sh.rentPrice === 'number') t.rentPrice = sh.rentPrice;
-                                if (Array.isArray(sh.photos) && sh.photos.length) t.photos = sh.photos.slice(0, 4);
-                                if (Array.isArray(sh.videos) && sh.videos.length) t.videos = sh.videos.slice(0, 4);
+                                if (Array.isArray(sh.photos) && sh.photos.length) t.photos = sh.photos.slice(0, 5);
+                                if (Array.isArray(sh.videos) && sh.videos.length) t.videos = sh.videos.slice(0, 5);
                             }
                         });
                     }
@@ -688,15 +695,18 @@
             if (dbHallsMedia && typeof dbHallsMedia === 'object') {
                 halls.forEach(h => {
                     if (dbHallsMedia[h.id]) {
-                        if (Array.isArray(dbHallsMedia[h.id].photos)) h.photos = dbHallsMedia[h.id].photos.slice(0, 4);
-                        if (Array.isArray(dbHallsMedia[h.id].videos)) h.videos = dbHallsMedia[h.id].videos.slice(0, 4);
+                        if (Array.isArray(dbHallsMedia[h.id].photos)) h.photos = dbHallsMedia[h.id].photos.slice(0, 5);
+                        if (Array.isArray(dbHallsMedia[h.id].videos)) h.videos = dbHallsMedia[h.id].videos.slice(0, 5);
                     }
                 });
             }
 
+            const dbOverviewVideos = await loadMediaFromDB('overview_videos');
+            if (Array.isArray(dbOverviewVideos)) overviewVideos = dbOverviewVideos.slice(0, 3);
+
             const dbOverview = await loadMediaFromDB('overview_slides');
             if (Array.isArray(dbOverview) && dbOverview.length > 0) {
-                overviewSlides = dbOverview;
+                overviewSlides = dbOverview.slice(0, 6);
             } else {
                 try {
                     const rawSlides = localStorage.getItem(CUSTOM_OVERVIEW_STORAGE_KEY);
@@ -713,13 +723,13 @@
             const mediaMap = {};
             halls.forEach(h => {
                 mediaMap[h.id] = {
-                    photos: (h.photos || []).slice(0, 4),
-                    videos: (h.videos || []).slice(0, 4)
+                    photos: (h.photos || []).slice(0, 5),
+                    videos: (h.videos || []).slice(0, 5)
                 };
             });
             await saveMediaToDB('halls_media', mediaMap);
-            await saveMediaToDB('overview_slides', overviewSlides);
-
+            await saveMediaToDB('overview_slides', overviewSlides.slice(0, 6));
+            await saveMediaToDB('overview_videos', overviewVideos.slice(0, 3));
             // 2. Matnli sozlamalarni localStorage ga saqlaymiz (limit to'lib qolmasligi uchun)
             try {
                 localStorage.setItem(ADMIN_CONFIG_STORAGE_KEY, JSON.stringify({
@@ -979,12 +989,12 @@
             const files = Array.from(e.target.files || []);
             const hall = halls.find(h => h.id === activeHallId);
             if (!hall || !files.length) return;
-            const remaining = 4 - (hall.photos ? hall.photos.length : 0);
-            if (remaining <= 0) { toast(lang === 'uz' ? "Maksimal 4 ta rasm yuklangan!" : "Уже загружено максимум 4 фото!"); return; }
+            const remaining = 5 - (hall.photos ? hall.photos.length : 0);
+            if (remaining <= 0) { toast(lang === 'uz' ? "Maksimal 5 ta rasm yuklangan!" : "Уже загружено максимум 5 фото!"); return; }
             for (const file of files.slice(0, remaining)) {
                 const compressed = await compressImageFile(file, 1280, 0.78);
                 if (!Array.isArray(hall.photos)) hall.photos = [];
-                if (hall.photos.length < 4) hall.photos.push(compressed);
+                if (hall.photos.length < 5) hall.photos.push(compressed);
             }
             await saveConfig();
             renderAll();
@@ -995,8 +1005,8 @@
             const files = Array.from(e.target.files || []);
             const hall = halls.find(h => h.id === activeHallId);
             if (!hall || !files.length) return;
-            const remaining = 4 - (hall.videos ? hall.videos.length : 0);
-            if (remaining <= 0) { toast(lang === 'uz' ? "Maksimal 4 ta video yuklangan!" : "Уже загружено максимум 4 видео!"); return; }
+            const remaining = 5 - (hall.videos ? hall.videos.length : 0);
+            if (remaining <= 0) { toast(lang === 'uz' ? "Maksimal 5 ta video yuklangan!" : "Уже загружено максимум 5 видео!"); return; }
             for (const file of files.slice(0, remaining)) {
                 const dataUrl = await new Promise((resolve) => {
                     const r = new FileReader();
@@ -1004,7 +1014,7 @@
                     r.readAsDataURL(file);
                 });
                 if (!Array.isArray(hall.videos)) hall.videos = [];
-                if (hall.videos.length < 4) hall.videos.push(dataUrl);
+                if (hall.videos.length < 5) hall.videos.push(dataUrl);
             }
             await saveConfig();
             renderAll();
@@ -1019,11 +1029,12 @@
             document.getElementById('btn-reset-all').innerText = lang === 'uz' ? 'Asl holat' : 'Сбросить всё';
             document.getElementById('media-logo-title').innerText = lang === 'uz' ? 'Restoran Logotipi' : 'Логотип Ресторана';
             document.getElementById('media-logo-desc').innerText = lang === 'uz' ? 'Mehmon saytidagi asosiy logotip rasmini yuklash' : 'Загрузка логотипа для сайта гостей';
-            document.getElementById('media-overview-title').innerText = lang === 'uz' ? 'Restoran Obzori Rasmlari' : 'Фото Обзора Ресторана';
+            document.getElementById('media-overview-title').innerText = lang === 'uz' ? 'Restoran Obzori (6 rasm + 3 video)' : 'Обзор Ресторана (6 фото + 3 видео)';
             document.getElementById('media-overview-desc').innerText = lang === 'uz' ? "Mehmon saytida avtomatik slayd-shou bo'lib aylanadi" : 'Автоматическое слайд-шоу на сайте гостей';
             document.getElementById('btn-logo-up').innerText = lang === 'uz' ? 'Yuklash' : 'Загрузить';
             document.getElementById('btn-logo-rst').innerText = lang === 'uz' ? 'Tiklash' : 'Сбросить';
-            document.getElementById('btn-overview-up').innerText = lang === 'uz' ? "+ Rasm qo'shish" : '+ Добавить фото';
+            document.getElementById('btn-overview-up').innerText = lang === 'uz' ? '+ Rasm (6)' : '+ Фото (6)';
+            document.getElementById('btn-overview-vid-up').innerText = lang === 'uz' ? '+ Video (3)' : '+ Видео (3)';
             document.getElementById('btn-overview-rst').innerText = lang === 'uz' ? 'Tiklash' : 'Сбросить';
             renderOverviewAdminGrid();
 
@@ -1048,7 +1059,7 @@
             document.getElementById('btn-test-tg').querySelector('span').innerText = lang === 'uz' ? 'Test xabar' : 'Тест';
             document.getElementById('btn-save-tg-security').innerText = lang === 'uz' ? 'Saqlash' : 'Сохранить';
 
-            document.getElementById('halls-heading').innerText = lang === 'uz' ? '4 ta Banket Zalini Sozlash (4 ta rasm + 4 ta video)' : 'Настройка 4 Банкетных Залов (4 фото + 4 видео)';
+            document.getElementById('halls-heading').innerText = lang === 'uz' ? '4 ta Banket Zalini Sozlash (5 ta rasm + 5 ta video)' : 'Настройка 4 Банкетных Залов (5 фото + 5 видео)';
             document.getElementById('menus-heading').innerText = lang === 'uz' ? 'Menyu Narxlari va Bonus Matni' : 'Цены Меню и Текст Бонуса';
             document.getElementById('btn-save-menus').querySelector('span').innerText = lang === 'uz' ? 'Menyu va Bonusni Saqlash' : 'Сохранить Меню и Бонус';
             document.getElementById('special-offers-heading').innerText = lang === 'uz' ? '10 xil Maxsus Takliflar (Bonuslar)' : '10 Специальных Предложений (Бонусы)';
@@ -1068,7 +1079,7 @@
                             <h4 class="font-bold text-amber-100 text-base">${h.name[lang]}</h4>
                             <p class="text-xs text-amber-200/80">${h.minGuests}-${h.maxGuests} ${lang === 'uz' ? 'kishilik' : 'гостей'} • ${lang === 'uz' ? 'Xizmat haqi' : 'Обслуживание'}: ${h.servicePercent}%</p>
                         </div>
-                        <span class="text-xs font-bold text-amber-300">${photos.length}/4 📷 • ${videos.length}/4 🎬</span>
+                        <span class="text-xs font-bold text-amber-300">${photos.length}/5 📷 • ${videos.length}/5 🎬</span>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2">
@@ -1088,12 +1099,12 @@
 
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] text-amber-200 font-semibold">${lang === 'uz' ? 'Rasmlar (4 tagacha)' : 'Фото (до 4)'}</span>
+                            <span class="text-[11px] text-amber-200 font-semibold">${lang === 'uz' ? 'Rasmlar (5 tagacha)' : 'Фото (до 5)'}</span>
                             <button type="button" onclick="triggerHallPhotos('${h.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/30 text-[11px] font-semibold">
                                 + ${lang === 'uz' ? 'Rasm yuklash' : 'Загрузить фото'}
                             </button>
                         </div>
-                        <div class="grid grid-cols-4 gap-2">
+                        <div class="grid grid-cols-5 gap-2">
                             ${photos.map((src, idx) => `
                                 <div class="relative h-14 rounded-lg overflow-hidden border border-amber-300/35 bg-black">
                                     <img src="${src}" class="w-full h-full object-cover">
@@ -1105,12 +1116,12 @@
 
                     <div class="space-y-2">
                         <div class="flex items-center justify-between">
-                            <span class="text-[11px] text-amber-200 font-semibold">${lang === 'uz' ? 'Videolar (4 tagacha)' : 'Видео (до 4)'}</span>
+                            <span class="text-[11px] text-amber-200 font-semibold">${lang === 'uz' ? 'Videolar (5 tagacha)' : 'Видео (до 5)'}</span>
                             <button type="button" onclick="triggerHallVideos('${h.id}')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-amber-200 border border-amber-300/30 text-[11px] font-semibold">
                                 + ${lang === 'uz' ? 'Video yuklash' : 'Загрузить видео'}
                             </button>
                         </div>
-                        <div class="grid grid-cols-4 gap-2">
+                        <div class="grid grid-cols-5 gap-2">
                             ${videos.map((src, idx) => `
                                 <div class="relative h-14 rounded-lg overflow-hidden border border-amber-300/35 bg-black">
                                     <video src="${src}" class="w-full h-full object-cover"></video>
@@ -1224,10 +1235,14 @@
         async function uploadLogo(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
-            const compressed = await compressImageFile(file, 512, 0.85);
+            const compressed = await compressImageFile(file, 512, 0.9);
             await saveMediaToDB('custom_logo', compressed);
             try { localStorage.setItem(CUSTOM_LOGO_STORAGE_KEY, compressed); } catch (err) {}
-            toast(lang === 'uz' ? 'Logotip yuklandi!' : 'Логотип загружен!');
+            const fav = document.getElementById('pwa-favicon-link');
+            const apple = document.getElementById('pwa-apple-icon');
+            if (fav) fav.href = compressed;
+            if (apple) apple.href = compressed;
+            toast(lang === 'uz' ? 'Logotip va ilova ikonkasi yangilandi!' : 'Логотип и иконка приложения обновлены!');
         }
 
         async function resetLogo() {
@@ -1238,13 +1253,23 @@
 
         function renderOverviewAdminGrid() {
             const grid = document.getElementById('overview-admin-grid');
-            if (!grid) return;
-            grid.innerHTML = overviewSlides.map((src, idx) => `
-                <div class="relative h-14 rounded-xl overflow-hidden border border-amber-300/40 bg-black">
-                    <img src="${src}" class="w-full h-full object-cover">
-                    <button type="button" onclick="removeOverviewSlide(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center">×</button>
-                </div>
-            `).join('');
+            if (grid) {
+                grid.innerHTML = overviewSlides.map((src, idx) => `
+                    <div class="relative h-14 rounded-xl overflow-hidden border border-amber-300/40 bg-black">
+                        <img src="${src}" class="w-full h-full object-cover">
+                        <button type="button" onclick="removeOverviewSlide(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center">×</button>
+                    </div>
+                `).join('');
+            }
+            const vGrid = document.getElementById('overview-videos-admin-grid');
+            if (vGrid) {
+                vGrid.innerHTML = overviewVideos.map((src, idx) => `
+                    <div class="relative h-14 rounded-xl overflow-hidden border border-amber-300/40 bg-black">
+                        <video src="${src}" class="w-full h-full object-cover"></video>
+                        <button type="button" onclick="removeOverviewVideo(${idx})" class="absolute top-0.5 right-0.5 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center">×</button>
+                    </div>
+                `).join('');
+            }
         }
 
         async function uploadOverviewSlides(e) {
@@ -1264,6 +1289,27 @@
             toast(lang === 'uz' ? 'Obzor rasmlari slayd-shouga qo‘shildi!' : 'Фото обзора добавлены в слайд-шоу!');
         }
 
+        async function uploadOverviewVideos(e) {
+            const files = Array.from(e.target.files || []);
+            if (!files.length) return;
+            const remaining = 3 - overviewVideos.length;
+            if (remaining <= 0) {
+                toast(lang === 'uz' ? 'Maksimal 3 ta video yuklash mumkin!' : 'Максимум 3 видео!');
+                return;
+            }
+            for (const file of files.slice(0, remaining)) {
+                const dataUrl = await new Promise((resolve) => {
+                    const r = new FileReader();
+                    r.onload = ev => resolve(ev.target.result);
+                    r.readAsDataURL(file);
+                });
+                if (overviewVideos.length < 3) overviewVideos.push(dataUrl);
+            }
+            await saveMediaToDB('overview_videos', overviewVideos);
+            renderOverviewAdminGrid();
+            toast(lang === 'uz' ? 'Obzor videolari slayd-shouga qo‘shildi!' : 'Видео обзора добавлены в слайд-шоу!');
+        }
+
         async function removeOverviewSlide(idx) {
             overviewSlides.splice(idx, 1);
             if (!overviewSlides.length) overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
@@ -1271,9 +1317,17 @@
             renderOverviewAdminGrid();
         }
 
+        async function removeOverviewVideo(idx) {
+            overviewVideos.splice(idx, 1);
+            await saveMediaToDB('overview_videos', overviewVideos);
+            renderOverviewAdminGrid();
+        }
+
         async function resetOverviewSlides() {
             overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+            overviewVideos = [];
             await saveMediaToDB('overview_slides', null);
+            await saveMediaToDB('overview_videos', null);
             localStorage.removeItem(CUSTOM_OVERVIEW_STORAGE_KEY);
             renderOverviewAdminGrid();
             toast(lang === 'uz' ? 'Obzor slayd-shou tiklandi!' : 'Слайд-шоу обзора сброшено!');
@@ -1312,8 +1366,10 @@
             localStorage.removeItem(CUSTOM_OVERVIEW_STORAGE_KEY);
             await saveMediaToDB('halls_media', null);
             await saveMediaToDB('overview_slides', null);
+            await saveMediaToDB('overview_videos', null);
             await saveMediaToDB('custom_logo', null);
             overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+            overviewVideos = [];
             halls = JSON.parse(JSON.stringify(defaultHalls));
             menus = JSON.parse(JSON.stringify(defaultMenus));
             specialOffers = JSON.parse(JSON.stringify(DEFAULT_SPECIAL_OFFERS));

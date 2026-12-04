@@ -61,10 +61,11 @@
                 ctx.drawImage(img, 0, 0, 512, 512);
                 const pngUrl = c.toDataURL('image/png');
                 window.REAL_BRAND_LOGO_PNG = pngUrl;
+                const activeIcon = localStorage.getItem('gijduvon_golden_custom_logo') || pngUrl;
                 const fav = document.getElementById('pwa-favicon-link');
                 const apple = document.getElementById('pwa-apple-icon');
-                if (fav) fav.href = pngUrl;
-                if (apple) apple.href = pngUrl;
+                if (fav) fav.href = activeIcon;
+                if (apple) apple.href = activeIcon;
                 const manifestObj = {
                     name: "G'ijduvon Golden Restaurant",
                     short_name: "G'ijduvon Golden",
@@ -74,8 +75,8 @@
                     background_color: "#050505",
                     theme_color: "#050505",
                     icons: [
-                        { src: pngUrl, sizes: "192x192", type: "image/png", purpose: "any" },
-                        { src: pngUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                        { src: activeIcon, sizes: "192x192", type: "image/png", purpose: "any" },
+                        { src: activeIcon, sizes: "512x512", type: "image/png", purpose: "any maskable" }
                     ]
                 };
                 const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
@@ -332,7 +333,9 @@
             <!-- Restoran Obzori (Slayd-Shou) -->
             <div class="glass-card-gold rounded-3xl p-4 md:p-5 flex flex-col md:flex-row items-center gap-5">
                 <div onclick="openOverviewModal()" class="relative w-full md:w-80 h-48 rounded-2xl overflow-hidden border border-amber-300/45 cursor-pointer group shrink-0 bg-[#050505]">
-                    <img id="overview-preview-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restoran Obzori" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    <div id="overview-preview-stage" class="w-full h-full">
+                        <img id="overview-preview-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restoran Obzori" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
                     <button type="button" onclick="event.stopPropagation(); prevOverviewSlide()" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/75 hover:bg-amber-300 text-amber-200 hover:text-black border border-amber-300/40 flex items-center justify-center transition">
                         <i class="fa-solid fa-chevron-left text-xs"></i>
                     </button>
@@ -712,7 +715,9 @@
     <div id="overview-modal" onclick="closeOverviewModal()" class="fixed inset-0 z-50 bg-black/92 backdrop-blur-md hidden items-center justify-center p-4">
         <div onclick="event.stopPropagation()" class="glass-card-gold rounded-3xl max-w-4xl w-full overflow-hidden shadow-2xl">
             <div class="relative h-72 sm:h-[460px] bg-black">
-                <img id="overview-modal-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restoran Obzori" class="w-full h-full object-cover transition duration-500">
+                <div id="overview-modal-stage" class="w-full h-full">
+                    <img id="overview-modal-img" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Restoran Obzori" class="w-full h-full object-cover transition duration-500">
+                </div>
                 <button type="button" onclick="prevOverviewSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/80 hover:bg-amber-300 text-amber-200 hover:text-black border border-amber-300/40 flex items-center justify-center transition">
                     <i class="fa-solid fa-chevron-left text-base"></i>
                 </button>
@@ -857,6 +862,7 @@
             "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
         ];
         let overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
+        let overviewVideos = [];
         let currentOverviewIdx = 0;
         let overviewAutoTimer = null;
         let hallSlideIndices = { asosiy: 0, kabinkalar: 0, vip: 0, banketniy: 0 };
@@ -1568,8 +1574,8 @@
                                 if (typeof savedHall.maxGuests === 'number') target.maxGuests = savedHall.maxGuests;
                                 if (typeof savedHall.servicePercent === 'number') target.servicePercent = savedHall.servicePercent;
                                 if (typeof savedHall.rentPrice === 'number') target.rentPrice = savedHall.rentPrice;
-                                if (Array.isArray(savedHall.photos) && savedHall.photos.length) target.photos = savedHall.photos.slice(0, 4);
-                                if (Array.isArray(savedHall.videos) && savedHall.videos.length) target.videos = savedHall.videos.slice(0, 4);
+                                if (Array.isArray(savedHall.photos) && savedHall.photos.length) target.photos = savedHall.photos.slice(0, 5);
+                                if (Array.isArray(savedHall.videos) && savedHall.videos.length) target.videos = savedHall.videos.slice(0, 5);
                                 target.capacity = { uz: `${target.minGuests} - ${target.maxGuests} kishilik`, ru: `${target.minGuests} - ${target.maxGuests} гостей` };
                             }
                         });
@@ -1602,8 +1608,8 @@
             if (dbHallsMedia && typeof dbHallsMedia === 'object') {
                 hallsData.forEach(target => {
                     if (dbHallsMedia[target.id]) {
-                        if (Array.isArray(dbHallsMedia[target.id].photos)) target.photos = dbHallsMedia[target.id].photos.slice(0, 4);
-                        if (Array.isArray(dbHallsMedia[target.id].videos)) target.videos = dbHallsMedia[target.id].videos.slice(0, 4);
+                        if (Array.isArray(dbHallsMedia[target.id].photos)) target.photos = dbHallsMedia[target.id].photos.slice(0, 5);
+                        if (Array.isArray(dbHallsMedia[target.id].videos)) target.videos = dbHallsMedia[target.id].videos.slice(0, 5);
                     }
                 });
             }
@@ -1875,13 +1881,34 @@
                 const modalBox = document.getElementById('logo-modal-box');
                 if (headerBtn) headerBtn.innerHTML = `<img src="${savedLogo}" class="w-full h-full object-cover rounded-full">`;
                 if (modalBox) modalBox.innerHTML = `<img src="${savedLogo}" class="w-full h-full object-cover rounded-full">`;
+                const fav = document.getElementById('pwa-favicon-link');
+                const apple = document.getElementById('pwa-apple-icon');
+                if (fav) fav.href = savedLogo;
+                if (apple) apple.href = savedLogo;
+                const manifestObj = {
+                    name: "G'ijduvon Golden Restaurant",
+                    short_name: "G'ijduvon Golden",
+                    start_url: location.origin + "/index.html",
+                    scope: location.origin + "/",
+                    display: "standalone",
+                    background_color: "#050505",
+                    theme_color: "#050505",
+                    icons: [
+                        { src: savedLogo, sizes: "192x192", type: "image/png", purpose: "any" },
+                        { src: savedLogo, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+                    ]
+                };
+                const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+                document.getElementById('pwa-manifest-link').href = URL.createObjectURL(mBlob);
             }
         }
 
         async function loadOverviewSlides() {
+            const dbVideos = await loadMediaFromDB('overview_videos');
+            if (Array.isArray(dbVideos)) overviewVideos = dbVideos.slice(0, 3);
             const dbSlides = await loadMediaFromDB('overview_slides');
             if (Array.isArray(dbSlides) && dbSlides.length > 0) {
-                overviewSlides = dbSlides;
+                overviewSlides = dbSlides.slice(0, 6);
                 return;
             }
             try {
@@ -1889,7 +1916,7 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (Array.isArray(parsed) && parsed.length > 0) {
-                        overviewSlides = parsed;
+                        overviewSlides = parsed.slice(0, 6);
                         return;
                     }
                 }
@@ -1897,32 +1924,47 @@
             overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
         }
 
+        function getOverviewMediaItems() {
+            const items = [];
+            (overviewSlides.length ? overviewSlides : DEFAULT_OVERVIEW_SLIDES).forEach(src => items.push({ type: 'image', src }));
+            (overviewVideos || []).forEach(src => items.push({ type: 'video', src }));
+            return items;
+        }
+
         function renderOverviewSlideshow() {
-            if (!overviewSlides.length) overviewSlides = [...DEFAULT_OVERVIEW_SLIDES];
-            if (currentOverviewIdx >= overviewSlides.length) currentOverviewIdx = 0;
-            const src = overviewSlides[currentOverviewIdx];
-            const previewImg = document.getElementById('overview-preview-img');
-            const modalImg = document.getElementById('overview-modal-img');
+            const items = getOverviewMediaItems();
+            if (currentOverviewIdx >= items.length) currentOverviewIdx = 0;
+            const active = items[currentOverviewIdx];
+            const previewStage = document.getElementById('overview-preview-stage');
+            const modalStage = document.getElementById('overview-modal-stage');
             const counter = document.getElementById('overview-counter');
             const modalCounter = document.getElementById('overview-modal-counter');
             const dotsEl = document.getElementById('overview-dots');
             const thumbsEl = document.getElementById('overview-modal-thumbs');
 
-            if (previewImg) previewImg.src = src;
-            if (modalImg) modalImg.src = src;
-            const label = `${currentOverviewIdx + 1} / ${overviewSlides.length}`;
+            if (previewStage) {
+                previewStage.innerHTML = active.type === 'video'
+                    ? `<video src="${active.src}" autoplay muted loop playsinline class="w-full h-full object-cover hall-slide-anim"></video>`
+                    : `<img src="${active.src}" alt="Restoran Obzori" class="w-full h-full object-cover transition duration-500 group-hover:scale-105 hall-slide-anim">`;
+            }
+            if (modalStage) {
+                modalStage.innerHTML = active.type === 'video'
+                    ? `<video src="${active.src}" controls autoplay loop playsinline class="w-full h-full object-cover"></video>`
+                    : `<img src="${active.src}" alt="Restoran Obzori" class="w-full h-full object-cover transition duration-500">`;
+            }
+            const label = `${currentOverviewIdx + 1} / ${items.length}`;
             if (counter) counter.innerText = label;
             if (modalCounter) modalCounter.innerText = label;
 
             if (dotsEl) {
-                dotsEl.innerHTML = overviewSlides.map((_, idx) => `
+                dotsEl.innerHTML = items.map((_, idx) => `
                     <button type="button" onclick="event.stopPropagation(); goToOverviewSlide(${idx})" class="w-2 h-2 rounded-full transition ${idx === currentOverviewIdx ? 'bg-amber-300 w-4' : 'bg-white/40'}"></button>
                 `).join('');
             }
             if (thumbsEl) {
-                thumbsEl.innerHTML = overviewSlides.map((imgSrc, idx) => `
-                    <button type="button" onclick="goToOverviewSlide(${idx})" class="w-14 h-10 rounded-lg overflow-hidden border-2 shrink-0 ${idx === currentOverviewIdx ? 'border-amber-300 scale-105' : 'border-transparent opacity-60'}">
-                        <img src="${imgSrc}" class="w-full h-full object-cover">
+                thumbsEl.innerHTML = items.map((m, idx) => `
+                    <button type="button" onclick="goToOverviewSlide(${idx})" class="w-14 h-10 rounded-lg overflow-hidden border-2 shrink-0 bg-black ${idx === currentOverviewIdx ? 'border-amber-300 scale-105' : 'border-transparent opacity-60'}">
+                        ${m.type === 'video' ? `<video src="${m.src}" muted class="w-full h-full object-cover"></video>` : `<img src="${m.src}" class="w-full h-full object-cover">`}
                     </button>
                 `).join('');
             }
@@ -1930,6 +1972,18 @@
 
         function goToOverviewSlide(idx) {
             currentOverviewIdx = idx;
+            renderOverviewSlideshow();
+        }
+
+        function nextOverviewSlide() {
+            const len = getOverviewMediaItems().length;
+            currentOverviewIdx = (currentOverviewIdx + 1) % len;
+            renderOverviewSlideshow();
+        }
+
+        function prevOverviewSlide() {
+            const len = getOverviewMediaItems().length;
+            currentOverviewIdx = (currentOverviewIdx - 1 + len) % len;
             renderOverviewSlideshow();
         }
 
@@ -2205,11 +2259,11 @@
 
             let html = '';
             if (photos.length > 0) {
-                html += `<div><h4 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">${t('galleryPhotosHeading')} (${photos.length}/4)</h4>
+                html += `<div><h4 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">${t('galleryPhotosHeading')} (${photos.length}/5)</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${photos.map(src => `<div class="rounded-2xl overflow-hidden border border-amber-300/35 bg-black h-56"><img src="${src}" class="w-full h-full object-cover"></div>`).join('')}</div></div>`;
             }
             if (videos.length > 0) {
-                html += `<div><h4 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">${t('galleryVideosHeading')} (${videos.length}/4)</h4>
+                html += `<div><h4 class="text-xs font-bold uppercase tracking-wider text-amber-200 mb-3">${t('galleryVideosHeading')} (${videos.length}/5)</h4>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">${videos.map(src => `<div class="rounded-2xl overflow-hidden border border-amber-300/35 bg-black"><video src="${src}" controls playsinline class="w-full h-56 object-cover"></video></div>`).join('')}</div></div>`;
             }
             document.getElementById('gallery-modal-body').innerHTML = html;
